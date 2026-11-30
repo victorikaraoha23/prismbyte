@@ -4,7 +4,7 @@ description: "Your device says it's connected to WiFi, but nothing loads. A laye
 publishDate: 2026-11-29
 category: troubleshooting
 tags: ["wifi", "no internet", "troubleshooting", "router", "network"]
-author: "Prismbyte Editorial Team"
+author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-wifi-connected-but-no-internet-find-the-break-before-you-reset-e-2026-11-28T23-03-56-563Z.png"
 featuredImageAlt: "Editorial image illustrating the article topic: WiFi Connected but No Internet: Find the Break Before You Reset Everything."
 imageSource: "AI-generated with Cloudflare Workers AI — FLUX.1 Schnell; stored on the production main branch"

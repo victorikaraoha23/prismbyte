@@ -10,7 +10,7 @@ const articles = defineCollection({
     updatedDate: z.coerce.date().optional(),
     category: z.enum(['ai-saas', 'automation', 'troubleshooting']),
     tags: z.array(z.string()).default([]),
-    author: z.string().default('Prismbyte Editorial'),
+    author: z.string().default('Vikara'),
     featuredImage: z.string().optional(),
     featuredImageAlt: z.string().optional(),
     imageSource: z.string().optional(),

@@ -26,6 +26,7 @@ if (!article) {
 const { Content } = await render(article);
 const category = categoryMeta[article.data.category];
 const canonical = `${site.url}/blog/${article.id}/`;
+const authorUrl = `${site.url}/author/vikara/`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -34,8 +35,9 @@ const jsonLd = {
   datePublished: article.data.publishDate,
   dateModified: article.data.updatedDate ?? article.data.publishDate,
   author: {
-    '@type': 'Organization',
-    name: article.data.author || 'Prismbyte Editorial',
+    '@type': 'Person',
+    name: article.data.author || 'Vikara',
+    url: authorUrl,
   },
   publisher: {
     '@type': 'Organization',
@@ -91,13 +93,13 @@ const relatedArticles = articles
         <time datetime={new Date(article.data.publishDate).toISOString()}>
           {formatDate(article.data.publishDate)}
         </time>
-        <span>By {article.data.author}</span>
+        <span>By <a rel="author" href="/author/vikara/">{article.data.author || 'Vikara'}</a></span>
       </div>
     </header>
 
     {
       article.data.featuredImage ? (
-        <img class="article-image" src={article.data.featuredImage} alt={article.data.title} />
+        <img class="article-image" src={article.data.featuredImage} alt={article.data.featuredImageAlt || article.data.title} loading="eager" decoding="async" />
       ) : null
     }
 
@@ -110,7 +112,7 @@ const relatedArticles = articles
         <h3>Sources</h3>
         <ul>
           {article.data.sources.map((source: string) => (
-            <li><a href={source}>{source}</a></li>
+            <li><a href={source} rel="noopener noreferrer">{source}</a></li>
           ))}
         </ul>
       </aside>
@@ -131,5 +133,5 @@ const relatedArticles = articles
   </article>
 
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
 </BaseLayout>

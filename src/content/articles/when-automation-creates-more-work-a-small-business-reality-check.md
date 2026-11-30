@@ -4,7 +4,7 @@ description: "Why small-business automation often backfires, what to automate fi
 publishDate: 2026-11-27
 category: ai-saas
 tags: ["automation", "small business", "workflow", "productivity"]
-author: "Prismbyte Editorial"
+author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-when-automation-creates-more-work-a-small-business-reality-check-2026-11-27T22-38-40-997Z.png"
 featuredImageAlt: "Editorial image illustrating the article topic: When Automation Creates More Work: A Small-Business Reality Check."
 imageSource: "AI-generated with Cloudflare Workers AI — FLUX.1 Schnell; stored on the production main branch"

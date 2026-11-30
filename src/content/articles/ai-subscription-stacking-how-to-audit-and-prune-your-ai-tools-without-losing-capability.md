@@ -4,7 +4,7 @@ description: "A practical framework for knowledge workers and freelancers to dec
 publishDate: 2026-11-30
 category: ai-saas
 tags: ["AI subscriptions", "subscription audit", "AI tools", "freelancer workflow", "cost management"]
-author: "Prismbyte Editorial"
+author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-ai-subscription-stacking-how-to-audit-and-prune-your-ai-tools-2026-11-30T02-08-41-012Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: AI Subscription Stacking: How to Audit and Prune Your AI Tools Without Losing Capability."
 imageSource: "AI-generated with Cloudflare Workers AI — FLUX.1 Schnell; inspected against the complete article visual brief with Moondream; stored on the production main branch"

@@ -4,7 +4,7 @@ description: "An inherited Survey123 → Make → Google Sheets → Calendar sce
 publishDate: 2026-11-28
 category: automation
 tags: ["Make", "Integromat", "Survey123", "Google Sheets", "router", "troubleshooting", "no-code automation"]
-author: "Prismbyte Editorial Team"
+author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-your-make-router-is-sending-new-survey-submissions-down-the-wron-2026-11-27T23-04-06-718Z.png"
 featuredImageAlt: "Editorial image illustrating the article topic: Your Make Router Is Sending New Survey Submissions Down the Wrong Path."
 imageSource: "AI-generated with Cloudflare Workers AI — FLUX.1 Schnell; stored on the production main branch"

@@ -5,7 +5,7 @@ publishDate: 2026-11-01
 updatedDate: 2026-11-05
 category: "ai-saas"
 tags: ["AI tools", "SaaS", "Product evaluation"]
-author: "Prismbyte Editorial"
+author: "Vikara"
 featuredImage: ""
 draft: false
 sources:

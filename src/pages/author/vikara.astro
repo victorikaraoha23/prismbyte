@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+
+const profileUrl = `${site.url}/author/vikara/`;
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Vikara',
+  url: profileUrl,
+  jobTitle: 'Founder and Editor',
+  worksFor: {
+    '@type': 'Organization',
+    name: site.name,
+    url: site.url,
+  },
+  description: 'Founder and editor of Prismbyte, an independent publication about AI, SaaS, automation, and troubleshooting for solo founders and small businesses.',
+};
+---
+
+<BaseLayout title="Vikara — Founder and Editor" description="Meet Vikara, the founder and editor of Prismbyte." canonical={profileUrl}>
+  <div class="container">
+    <header class="page-header">
+      <p class="eyebrow">Author profile</p>
+      <h1>Vikara</h1>
+      <p class="lede">Founder and Editor, Prismbyte</p>
+    </header>
+
+    <article class="static-page">
+      <p>
+        Vikara is the founder and editor of Prismbyte, an independent publication created to make software decisions clearer for solo founders and small businesses.
+      </p>
+      <p>
+        The publication covers AI tools, SaaS decisions, workflow automation, and practical troubleshooting. Vikara sets its editorial direction and is responsible for the standards that guide research, source attribution, reader usefulness, and affiliate disclosure.
+      </p>
+
+      <h2>Editorial approach</h2>
+      <p>
+        Prismbyte aims to explain what a tool or technique can help with, where its limits matter, and what readers should check before relying on it. Articles may use research and AI-assisted drafting tools as part of the production process. Important claims should be traceable to sources, hypothetical examples should be identified as such, and AI-generated material is not presented as personal experience or hands-on product testing.
+      </p>
+      <p>
+        Product coverage is evaluated in the context of the reader's problem. Affiliate relationships may support the publication, but they do not guarantee a positive recommendation.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        To suggest a correction or share relevant evidence, use the <a href="/contact/">Prismbyte contact page</a>.
+      </p>
+    </article>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+</BaseLayout>

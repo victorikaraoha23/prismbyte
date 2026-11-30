@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 ---
 
-<BaseLayout title="Privacy policy" description="Prismbyte privacy policy." canonical={`${site.url}/privacy-policy/`}>
+<BaseLayout title="Privacy policy" description="Prismbyte privacy policy, including analytics, advertising cookies, affiliate tracking, and newsletter data." canonical={`${site.url}/privacy-policy/`}>
   <div class="container">
     <header class="page-header">
       <p class="eyebrow">Legal</p>
@@ -13,90 +13,114 @@ import { site } from '../data/site';
     <article class="static-page">
       <h2>1. Introduction</h2>
       <p>
-        This privacy policy explains how Prismbyte ("we", "us", "our") collects, uses, and shares information when you visit prismbyte.site ("the website"). It explains what information we collect, how we use it, and who we share it with.
+        This privacy policy explains how Prismbyte ("we", "us", "our") collects, uses, and shares information when you visit prismbyte.site ("the website"). It describes the information handled by our website and the third-party services used to operate it, understand site usage, manage newsletter subscriptions, track affiliate referrals, and display advertising.
       </p>
 
       <h2>2. Information we collect</h2>
       <h3>Newsletter email address</h3>
       <p>
-        If you subscribe to our newsletter through the newsletter signup form, we collect your email address. This email address is submitted to Brevo, our email service provider, for subscription management.
+        If you subscribe to our newsletter through the signup form, we collect the email address you submit. It is sent to Brevo, our email service provider, for subscription management and newsletter delivery.
       </p>
-      <h3>Website usage data</h3>
+      <h3>Website usage and advertising data</h3>
       <p>
-        When you visit our website, we automatically collect your page URL, page title, and page path through Google Tag Manager and Google Analytics 4.
+        Google Tag Manager and Google Analytics 4 may process page URLs, page titles, page paths, interaction events, and related usage information. When advertising is displayed, Google and other advertising partners may also process information such as cookie identifiers, device or browser information, IP address, ad impressions, and interactions, subject to the applicable service settings and privacy choices.
       </p>
       <h3>Affiliate link clicks</h3>
       <p>
-        When you click on an affiliate link on our website, we record the affiliate product name, link URL, link text, page URL, and page title. This data is used for attribution and editorial analysis.
+        When you click an affiliate link, we send the affiliate product name, link URL, link text, page URL, and page title to our analytics setup for attribution and editorial analysis.
       </p>
 
       <h2>3. How we collect information</h2>
       <ul>
-        <li><strong>Directly from you:</strong> When you submit your email address through the newsletter signup form on the homepage.</li>
-        <li><strong>Automatically:</strong> Google Tag Manager and Google Analytics 4 tags load on every page and collect page URL, page title, and page path automatically.</li>
-        <li><strong>Through affiliate link clicks:</strong> When you click on an affiliate-marked link, we record the product name, link URL, link text, page URL, and page title.</li>
+        <li><strong>Directly from you:</strong> When you submit your email address through a newsletter signup form or contact us by email.</li>
+        <li><strong>Automatically for analytics:</strong> Google Tag Manager and Google Analytics 4 may collect page and interaction information when their tags run.</li>
+        <li><strong>For advertising:</strong> Google AdSense and other advertising partners may use cookies or similar technologies when ads are served or measured.</li>
+        <li><strong>Through affiliate link clicks:</strong> Our site records product and link context when you select an affiliate-marked link.</li>
       </ul>
 
       <h2>4. How we use information</h2>
       <ul>
         <li>To send newsletter communications to subscribers.</li>
-        <li>To understand how visitors use our website and improve content quality.</li>
+        <li>To understand how visitors use the website and improve content and navigation.</li>
+        <li>To measure advertising performance and, where enabled and permitted, support relevant or personalized advertising.</li>
         <li>To attribute affiliate link clicks to specific products.</li>
-        <li>To respond to your enquiries.</li>
+        <li>To respond to enquiries and maintain website security.</li>
       </ul>
 
       <h2>5. Third-party services</h2>
+      <p>
+        The services below may process information when their features are used on the website. Their own privacy policies and settings also apply.
+      </p>
       <table>
         <thead>
-          <tr><th>Service</th><th>Purpose</th><th>Data shared</th></tr>
+          <tr><th>Service</th><th>Purpose</th><th>Information that may be processed</th></tr>
         </thead>
         <tbody>
           <tr>
             <td>Google Tag Manager</td>
             <td>Tag management for analytics and tracking</td>
-            <td>Page URL, page title, page path, affiliate link click data</td>
+            <td>Page URL, page title, page path, and configured interaction events</td>
           </tr>
           <tr>
             <td>Google Analytics 4</td>
             <td>Website analytics and reporting</td>
-            <td>Page URL, page title, page path, affiliate link click data (via GTM)</td>
+            <td>Usage information and affiliate link click events sent through our tag setup</td>
+          </tr>
+          <tr>
+            <td>Google AdSense</td>
+            <td>Serving and measuring advertisements</td>
+            <td>Cookie or advertising identifiers, device and browser information, ad impressions, interactions, and related signals as described by Google</td>
+          </tr>
+          <tr>
+            <td>Other advertising partners</td>
+            <td>Ad delivery, measurement, and, where enabled, personalization</td>
+            <td>Information made available through advertising cookies or similar technologies and the ad request</td>
           </tr>
           <tr>
             <td>Brevo</td>
-            <td>Newsletter subscription management</td>
+            <td>Newsletter subscription management and delivery</td>
             <td>Email address submitted through the newsletter signup form</td>
           </tr>
           <tr>
             <td>Cloudflare</td>
-            <td>Website hosting and infrastructure</td>
+            <td>Website hosting, delivery, and infrastructure security</td>
             <td>IP addresses and request metadata at the infrastructure level</td>
           </tr>
         </tbody>
       </table>
 
-      <h2>6. Cookies and tracking technologies</h2>
+      <h2>6. Cookies, advertising, and your choices</h2>
       <p>
-        Prismbyte’s application code does not directly set first-party cookies. However, Google Tag Manager and Google Analytics 4 may set their own cookies (such as cookies starting with <code>_ga</code>) when they load on our pages. You can manage or delete cookies through your browser settings.
+        Prismbyte's application code does not directly set first-party advertising cookies. However, third-party services used on the website, including Google Analytics and Google AdSense, may store or read cookies or use similar technologies in your browser. These technologies can support analytics, ad delivery, frequency capping, measurement, fraud prevention, and advertising personalization where that feature is enabled and permitted.
+      </p>
+      <p>
+        Google and its advertising partners may use cookies to serve ads based on your prior visits to Prismbyte and other websites. Google's use of advertising cookies enables Google and its partners to serve ads based on visits to this website and/or other websites. The ads you see may depend on your location, the advertising settings in use, and any privacy choices or consent signals that apply.
+      </p>
+      <p>
+        You can review or change Google's personalized advertising settings at <a href="https://adssettings.google.com/" rel="noopener noreferrer">Google Ads Settings</a>. You can also manage or delete cookies through your browser settings. Disabling personalized advertising or deleting cookies does not necessarily stop ads from appearing; it may affect how ads are selected or measured.
+      </p>
+      <p>
+        For more information, see Google's explanation of <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer">how Google uses information from sites or apps that use its services</a>. Third-party services may update their technologies and practices, so their current privacy documentation should also be reviewed.
       </p>
 
       <h2>7. Data sharing and processing</h2>
       <p>
-        Email addresses submitted through the newsletter form are transmitted to Brevo over HTTPS for subscription management. Page usage data and affiliate click data are sent to Google Analytics 4 via Google Tag Manager for analytics and reporting. We do not sell or rent your personal information to third parties.
+        Newsletter email addresses are transmitted to Brevo over HTTPS for subscription management. Page usage and affiliate click information may be sent to Google Analytics 4 through Google Tag Manager. Advertising-related information may be processed by Google AdSense and other advertising partners when ads are requested, served, or measured. We do not sell or rent your personal information.
       </p>
 
       <h2>8. Data security</h2>
       <p>
-        Email addresses submitted through the newsletter form are transmitted to Brevo over HTTPS. Page usage data and affiliate click data are transmitted to Google Analytics 4 via Google Tag Manager. We do not store affiliate click data or page usage data on our own servers; this data is processed by third-party services.
+        We use HTTPS for information submitted through the website. Third-party providers process information under their own security practices and service terms. No method of transmission or storage can be guaranteed to be completely secure.
       </p>
 
       <h2>9. Data retention</h2>
       <p>
-        We do not specify retention periods for data processed by third-party services. Retention is governed by the respective privacy policies of Google Analytics 4 and Brevo.
+        We do not set retention periods for information processed within third-party services. Retention of analytics, advertising, and newsletter information is governed by the relevant provider settings and policies.
       </p>
 
       <h2>10. Your privacy rights</h2>
       <p>
-        You may contact us at <a href={`mailto:${site.email}`}>{site.email}</a> with questions about your personal information or to request access to, correction of, or deletion of your personal information. You may contact us if you wish to stop receiving newsletter communications.
+        Depending on where you live, you may have rights to request access to, correction of, or deletion of personal information, or to object to or restrict certain processing. You can contact us at <a href={`mailto:${site.email}`}>{site.email}</a> with a privacy request. You can unsubscribe from newsletter communications using the unsubscribe option in the email. You can also use the Google Ads Settings and browser controls described above for relevant advertising and cookie choices.
       </p>
 
       <h2>11. Children's privacy</h2>
@@ -106,7 +130,7 @@ import { site } from '../data/site';
 
       <h2>12. Changes to this policy</h2>
       <p>
-        We may update this privacy policy from time to time. Changes will be posted on this page.
+        We may update this privacy policy from time to time. Changes will be posted on this page with the revised policy taking effect when published.
       </p>
 
       <h2>13. Contact information</h2>

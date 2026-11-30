@@ -5,7 +5,7 @@ publishDate: 2026-11-15
 updatedDate: 2026-11-15
 category: "ai-saas"
 tags: ["test", "affiliate"]
-author: "Prismbyte Editorial"
+author: "Vikara"
 featuredImage: ""
 draft: true
 sources:
