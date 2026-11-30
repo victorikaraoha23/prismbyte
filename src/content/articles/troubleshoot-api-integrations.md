@@ -5,7 +5,7 @@ publishDate: 2026-11-20
 updatedDate: 2026-11-20
 category: "troubleshooting"
 tags: ["Troubleshooting", "Operations", "API Integration"]
-author: "Prismbyte Editorial"
+author: "Vikara"
 featuredImage: ""
 draft: false
 sources:

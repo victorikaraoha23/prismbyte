@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 ---
 
-<BaseLayout title="About" description="Learn more about Prismbyte and the editorial mission behind the publication." canonical={`${site.url}/about/`}>
+<BaseLayout title="About" description="Learn about Prismbyte, its editorial mission, and its founder and editor." canonical={`${site.url}/about/`}>
   <div class="container">
     <header class="page-header">
       <p class="eyebrow">About Prismbyte</p>
@@ -18,13 +18,29 @@ import { site } from '../data/site';
         The goal is not to chase hype or recommend every new tool. Practically, Prismbyte helps readers compare options, think through trade-offs, and build better operational systems without unnecessary complexity.
       </p>
 
+      <h2>Founder and editor</h2>
+      <p>
+        Prismbyte is founded and edited by <strong>Vikara</strong>. Vikara sets the publication's editorial direction and is responsible for the standards that guide research, source attribution, reader usefulness, and commercial disclosure.
+      </p>
+      <p>
+        Read the <a href="/author/vikara/">Vikara author profile</a> for more about the person responsible for Prismbyte's editorial direction.
+      </p>
+
       <h2>Editorial principles</h2>
       <ul>
         <li>Clear, useful guidance grounded in practical business context.</li>
-        <li>Independent product education rather than generic directory-style lists.</li>
-        <li>Transparent disclosure around affiliate relationships and sponsored content.</li>
-        <li>Focus on real software problems, not inflated product marketing.</li>
+        <li>Sources are provided so readers can inspect important claims and continue their own research.</li>
+        <li>Examples are identified as illustrative when they are hypothetical rather than reported results.</li>
+        <li>Product recommendations should explain their relevance and trade-offs, not simply repeat vendor claims.</li>
+        <li>Affiliate relationships are disclosed and do not guarantee favorable coverage.</li>
+        <li>Research and AI-assisted drafting tools may support the editorial process; AI output is not treated as a source or as proof of hands-on testing.</li>
+        <li>Content is intended to inform decisions, not replace professional advice where specialist advice is needed.</li>
       </ul>
+
+      <h2>Corrections and feedback</h2>
+      <p>
+        We welcome evidence-based corrections and suggestions. If something needs clarification, please contact us through the <a href="/contact/">Contact page</a> and include the relevant article URL.
+      </p>
     </article>
   </div>
 </BaseLayout>

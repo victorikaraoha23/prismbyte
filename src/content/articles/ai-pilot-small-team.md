@@ -5,7 +5,7 @@ publishDate: 2026-11-20
 updatedDate: 2026-11-20
 category: "ai-saas"
 tags: ["AI tools", "SaaS", "AI adoption"]
-author: "Prismbyte Editorial"
+author: "Vikara"
 featuredImage: ""
 draft: false
 sources:

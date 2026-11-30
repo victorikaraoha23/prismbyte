@@ -5,7 +5,7 @@ publishDate: 2026-10-24
 updatedDate: 2026-11-20
 category: "automation"
 tags: ["Automation", "Operations", "Workflow design"]
-author: "Prismbyte Editorial"
+author: "Vikara"
 featuredImage: ""
 draft: false
 sources:
