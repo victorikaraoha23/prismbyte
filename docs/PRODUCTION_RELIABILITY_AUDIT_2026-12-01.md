@@ -177,6 +177,23 @@ The website content schema defines categories and field types, but allows image 
 
 **Required action:** publish one canonical content schema/contract and make both the website schema and n8n gates enforce compatible rules. Keep publication-only state separate from authoring metadata.
 
+
+### P1 — Existing published articles currently have no featured-image URL
+
+A spot-check of six published article Markdown files on `main` found an empty `featuredImage` value in every one:
+
+- `ai-saas-practical-shortlist.md`
+- `automation-checklist-for-lean-team.md`
+- `debugging-software-issues-fast.md`
+- `troubleshoot-api-integrations.md`
+- `ai-pilot-small-team.md`
+- `workflow-automation-end-to-end.md`
+
+The article page component renders the hero image only when `article.data.featuredImage` is truthy. Consequently, these six pages do not render a featured image. The article-card component is also text-only.
+
+**Required action:** establish a one-time image backlog for existing published articles, create a category- and article-specific image brief for each, run the same visual QA used for new articles, and add the final HTTPS URL, accurate alt text and image provenance. Do not bulk-attach generic category illustrations. Make the card image optional until each image has passed QA.
+
+
 ### P2 — Affiliate controls are worth preserving
 
 The site registry requires `approved`, `active` and valid HTTPS before a redirect is returned. The registry currently marks NordVPN approved/active; other observed entries are disabled.
