@@ -194,6 +194,16 @@ The article page component renders the hero image only when `article.data.featur
 **Required action:** establish a one-time image backlog for existing published articles, create a category- and article-specific image brief for each, run the same visual QA used for new articles, and add the final HTTPS URL, accurate alt text and image provenance. Do not bulk-attach generic category illustrations. Make the card image optional until each image has passed QA.
 
 
+
+### P2 — Legacy affiliate disclosure flags and research depth need a content refresh pass
+
+In the same published-article sample, the AI/SaaS shortlist and automation checklist have `affiliateDisclosure: true`, but their inspected article bodies contain no affiliate redirect links. The disclosure component is rendered from that frontmatter boolean. This should be reconciled against the final article body and registry, rather than set optimistically.
+
+The sample also shows uneven research depth: some older articles list only two sources, and several sources are vendor/product documentation. This does not automatically make those articles inaccurate or unsuitable, but they have not been revalidated against the newer research standard used by WF-01.
+
+**Required action:** run a one-time legacy-content review. Reconcile each disclosure flag with actual approved affiliate links; classify each source as independent, vendor/primary, community or other; refresh material claims that need current evidence; and preserve articles that remain useful and honest. Do not add affiliate links just to justify a disclosure.
+
+
 ### P2 — Affiliate controls are worth preserving
 
 The site registry requires `approved`, `active` and valid HTTPS before a redirect is returned. The registry currently marks NordVPN approved/active; other observed entries are disabled.
