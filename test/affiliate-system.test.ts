@@ -531,3 +531,22 @@ describe('Newsletter signup logic', () => {
     assert.equal(body.error, 'Newsletter service temporarily unavailable');
   });
 });
+
+describe('published article affiliate routing contract', () => {
+  test('NordVPN article uses only the tracked internal route', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const article = await readFile(new URL('../src/content/articles/using-ai-saas-on-public-wi-fi-vpn-protection-and-what-nordvpn-s-updates-mean-for-small-businesses.md', import.meta.url), 'utf8');
+    assert.match(article, /affiliateDisclosure:\s*true/);
+    assert.match(article, /<a href="\/go\/nordvpn" data-affiliate-link="true" data-product-name="NordVPN" rel="nofollow sponsored">NordVPN<\/a>/);
+    assert.doesNotMatch(article, /https:\/\/go\.nordvpn\.net\/aff_c/);
+  });
+
+  test('affiliate link component and GTM listener share the tracking contract', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const component = await readFile(new URL('../src/components/AffiliateLink.astro', import.meta.url), 'utf8');
+    const layout = await readFile(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
+    assert.match(component, /data-affiliate-link="true"/);
+    assert.match(layout, /a\[data-affiliate-link="true"\]/);
+    assert.match(layout, /event:\s*'affiliate_click'/);
+  });
+});
