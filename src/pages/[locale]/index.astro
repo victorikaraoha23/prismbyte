@@ -7,8 +7,7 @@ import { getLocale, localeDetails, locales } from '../../i18n/locales';
 export function getStaticPaths() { return locales.map((locale) => ({ params: { locale: locale.toLowerCase() } })); }
 
 const localeParam = Astro.params.locale ?? '';
-const locale = getLocale(localeParam);
-if (!locale) return Astro.redirect('/404/');
+const locale = getLocale(localeParam)!;
 
 const copy = {
   es: { eyebrow: 'Educación independiente sobre software', title: 'Decisiones claras. Software más inteligente. Mejores negocios.', description: 'Prismbyte ayuda a fundadores independientes y pequeñas empresas a descubrir herramientas de IA, SaaS y automatización con consejos prácticos y sin ruido.', blog: 'Leer el blog', latest: 'Artículos traducidos', browse: 'Ver todos los artículos', focus: 'Lo que cubrimos' },
