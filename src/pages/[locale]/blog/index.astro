@@ -6,8 +6,7 @@ import { getLocale, localeDetails, locales } from '../../../i18n/locales';
 
 export function getStaticPaths() { return locales.map((locale) => ({ params: { locale: locale.toLowerCase() } })); }
 
-const locale = getLocale(Astro.params.locale ?? '');
-if (!locale) return Astro.redirect('/404/');
+const locale = getLocale(Astro.params.locale ?? '')!;
 const copy = {
   es: { title: 'Blog', heading: 'Ideas útiles sobre software y soluciones prácticas.', empty: 'Todavía no hay artículos traducidos aprobados.' },
   'pt-BR': { title: 'Blog', heading: 'Ideias úteis sobre software e soluções práticas.', empty: 'Ainda não há artigos traduzidos e aprovados.' },
