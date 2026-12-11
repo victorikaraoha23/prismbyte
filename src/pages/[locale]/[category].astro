@@ -42,3 +42,33 @@ const alternates = [
   { lang: 'en', href: `${site.url}${meta.href}` },
   ...locales.map((item) => ({ lang: item.toLowerCase(), href: `${site.url}/${item.toLowerCase()}/${category}/` })),
 ];
+export function getStaticPaths() {
+  return locales.flatMap((locale) => Object.keys(categoryMeta).map((category) => ({
+    params: { locale: locale.toLowerCase(), category },
+  })));
+}
+---
+<BaseLayout title={text.title} description={text.description} canonical={`${site.url}/${locale.toLowerCase()}/${category}/`} lang={localeDetails[locale].htmlLang} alternates={alternates}>
+  <div class="container">
+    <header class="page-header">
+      <p class="eyebrow">{text.eyebrow}</p>
+      <h1>{text.title}</h1>
+      <p>{text.description}</p>
+    </header>
+    {sorted.length ? (
+      <section class="article-grid" aria-label={text.title}>
+        {sorted.map((article) => (
+          <article class="article-card">
+            <span class="tag">{text.title}</span>
+            <h2><a href={`/${locale.toLowerCase()}/blog/${article.data.slug}/`}>{article.data.title}</a></h2>
+            <p>{article.data.description}</p>
+            <time datetime={article.data.publishDate.toISOString()}>{new Intl.DateTimeFormat(localeDetails[locale].htmlLang, { year: 'numeric', month: 'short', day: 'numeric' }).format(article.data.publishDate)}</time>
+          </article>
+        ))}
+      </section>
+    ) : (
+      <div class="empty-state"><h2>{text.emptyTitle}</h2><p>{text.empty}</p></div>
+    )}
+  </div>
+</BaseLayout>
+
