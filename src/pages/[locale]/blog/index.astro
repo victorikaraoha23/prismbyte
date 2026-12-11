@@ -4,6 +4,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { site } from '../../../data/site';
 import { getLocale, localeDetails, locales } from '../../../i18n/locales';
 
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale: locale.toLowerCase() } })); }
+
 const locale = getLocale(Astro.params.locale ?? '');
 if (!locale) return Astro.redirect('/404/');
 const copy = {
