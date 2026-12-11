@@ -17,10 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { locale: localeParam, slug } = Astro.params as { locale: string; slug: string };
-const locale = getLocale(localeParam);
-if (!locale) {
-  return Astro.redirect('/404/');
-}
+const locale = getLocale(localeParam)!;
 
 const translations = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved');
 const translation = translations.find(
