@@ -50,3 +50,23 @@ test('original English article routes are retained and declare translation alter
   assert.match(englishArticle, /alternates=\{/);
   assert.match(englishArticle, /\/blog\/\$\{article\.id\}\//);
 });
+
+test('localized category, About, and Contact routes exist for all target markets', () => {
+  const categoryRoute = read('../src/pages/[locale]/[category].astro');
+  const aboutRoute = read('../src/pages/[locale]/about.astro');
+  const contactRoute = read('../src/pages/[locale]/contact.astro');
+  const header = read('../src/components/Header.astro');
+  const footer = read('../src/components/Footer.astro');
+  const sitemap = read('../src/pages/sitemap.xml.ts');
+  for (const route of [categoryRoute, aboutRoute, contactRoute]) {
+    assert.match(route, /getStaticPaths/);
+    assert.match(route, /localeDetails/);
+    assert.match(route, /alternates/);
+  }
+  assert.match(categoryRoute, /qaStatus === 'approved'/);
+  assert.match(header, /locale.toLowerCase\(\).*item.href/);
+  assert.match(footer, /locale.toLowerCase\(\).*item.href/);
+  assert.match(sitemap, /categoryMeta/);
+  assert.match(sitemap, /\/about\//);
+  assert.match(sitemap, /\/contact\//);
+});
