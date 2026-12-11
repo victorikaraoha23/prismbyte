@@ -1,11 +1,31 @@
 ---
 import { legalLinks, navItems, site } from '../data/site';
+import { getLocale } from '../i18n/locales';
+import { getUiCopy } from '../i18n/ui';
+
+const firstSegment = Astro.url.pathname.split('/').filter(Boolean)[0] ?? '';
+const locale = getLocale(firstSegment);
+const copy = getUiCopy(locale);
+const localizedNavItems = navItems.slice(1).map((item) => {
+  const key = item.href === '/blog/' ? 'blog'
+    : item.href === '/ai-saas/' ? 'aiSaas'
+    : item.href === '/automation/' ? 'automation'
+    : item.href === '/troubleshooting/' ? 'troubleshooting'
+    : item.href === '/about/' ? 'about' : 'contact';
+  const href = locale && item.href === '/blog/' ? `/${locale.toLowerCase()}/blog/` : item.href;
+  return { href, label: copy[key] };
+});
+const localizedLegalLinks = legalLinks.map((item) => ({
+  ...item,
+  label: item.href === '/affiliate-disclosure/' ? copy.affiliate
+    : item.href === '/privacy-policy/' ? copy.privacy : copy.terms,
+}));
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="/" aria-label="Prismbyte home">
+      <a class="brand" href={locale ? `/${locale.toLowerCase()}/` : "/"} aria-label="Prismbyte home">
         <img class="brand-logo brand-logo--desktop" id="logo-desktop-footer" src="/prismbyte-logo.svg" alt="" width="320" height="80" />
         <img class="brand-logo brand-logo--mobile" id="logo-mobile-footer" src="/prismbyte-logo.svg" alt="" width="320" height="80" />
       </a>
@@ -32,18 +52,18 @@ import { legalLinks, navItems, site } from '../data/site';
     </script>
 
     <div>
-      <h3>Explore</h3>
+      <h3>{copy.explore}</h3>
       <ul class="footer-list">
-        {navItems.slice(1).map((item) => (
+        {localizedNavItems.map((item) => (
           <li><a href={item.href}>{item.label}</a></li>
         ))}
       </ul>
     </div>
 
     <div>
-      <h3>Legal</h3>
+      <h3>{copy.legal}</h3>
       <ul class="footer-list">
-        {legalLinks.map((item) => (
+        {localizedLegalLinks.map((item) => (
           <li><a href={item.href}>{item.label}</a></li>
         ))}
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
