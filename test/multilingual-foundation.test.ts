@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+test('all five approved target locales are configured without changing English URL prefixes', () => {
+  const config = read('../astro.config.mjs');
+  const locales = read('../src/i18n/locales.ts');
+  for (const locale of ['es', 'pt-BR', 'fr', 'de', 'ja']) assert.match(config, new RegExp(locale.replace('-', '[-]')));
+  assert.match(config, /prefixDefaultLocale:\s*false/);
+  assert.match(locales, /getLocale/);
+});
+
+test('translation content is separate from original English articles and defaults to non-publishable', () => {
+  const schema = read('../src/content.config.ts');
+  assert.match(schema, /base: '\.\/src\/content\/translations'/);
+  assert.match(schema, /sourceArticleId: z\.string\(\)\.min\(1\)/);
+  assert.match(schema, /qaStatus: z\.enum\(\['pending', 'approved', 'rejected'\]\)\.default\('pending'\)/);
+  assert.match(schema, /draft: z\.boolean\(\)\.default\(true\)/);
+});
+
+test('localized article routes only render approved translations', () => {
+  const route = read('../src/pages/[locale]/blog/[...slug].astro');
+  assert.match(route, /data\.qaStatus === 'approved'/);
+  assert.match(route, /sourceArticleId/);
+});
+
+test('sitemap and page metadata expose localized alternates', () => {
+  const sitemap = read('../src/pages/sitemap.xml.ts');
+  const layout = read('../src/layouts/BaseLayout.astro');
+  assert.match(sitemap, /xmlns:xhtml/);
+  assert.match(sitemap, /hreflang/);
+  assert.match(layout, /hreflang/);
+  assert.match(layout, /<html lang=\{lang\}>/);
+});
+
+test('original English article routes are retained and declare translation alternates', () => {
+  const englishArticle = read('../src/pages/blog/[slug].astro');
+  assert.match(englishArticle, /alternates=\{/);
+  assert.match(englishArticle, /\/blog\/\$\{article\.id\}\//);
+});
