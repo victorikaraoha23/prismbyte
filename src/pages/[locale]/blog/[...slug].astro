@@ -4,12 +4,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AffiliateDisclosure from '../../../components/AffiliateDisclosure.astro';
 import { categoryMeta, site } from '../../../data/site';
 import { formatDate } from '../../../lib/content';
-import { isLocale, localeDetails, locales, type Locale } from '../../../i18n/locales';
+import { getLocale, localeDetails, type Locale } from '../../../i18n/locales';
 
 export async function getStaticPaths() {
-  const translations = await getCollection('translations', ({ data }) => !data.draft);
+  const translations = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved');
   return translations
-    .filter((entry) => isLocale(entry.data.locale))
+    .filter((entry) => entry.data.qaStatus === 'approved')
     .map((entry) => ({
       params: { locale: entry.data.locale.toLowerCase(), slug: entry.data.slug },
       props: { translationId: entry.id },
@@ -17,14 +17,14 @@ export async function getStaticPaths() {
 }
 
 const { locale: localeParam, slug } = Astro.params as { locale: string; slug: string };
-if (!isLocale(localeParam)) {
+const locale = getLocale(localeParam);
+if (!locale) {
   return Astro.redirect('/404/');
 }
 
-const locale = localeParam as Locale;
 const translations = await getCollection('translations', ({ data }) => !data.draft);
 const translation = translations.find(
-  (entry) => entry.data.locale.toLowerCase() === locale && entry.data.slug === slug,
+  (entry) => entry.data.locale.toLowerCase() === locale.toLowerCase() && entry.data.slug === slug,
 );
 
 if (!translation) {
