@@ -4,13 +4,15 @@ import ArticleCard from '../components/ArticleCard.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import { categoryMeta, site } from '../data/site';
 import { getPublishedArticles } from '../lib/content';
+import { locales } from '../i18n/locales';
 
 const articles = await getPublishedArticles();
 const featured = articles[0];
 const latest = articles.slice(0, 3);
+const alternates = locales.map((locale) => ({ lang: locale.toLowerCase(), href: `${site.url}/${locale.toLowerCase()}/` }));
 ---
 
-<BaseLayout description={site.description} canonical={site.url}>
+<BaseLayout description={site.description} canonical={site.url} alternates={[{ lang: 'en', href: site.url }, ...alternates]}>
   <div class="container">
     <section class="hero" aria-labelledby="hero-title">
       <div>
