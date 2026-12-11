@@ -1,13 +1,17 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { getPublishedArticles } from '../lib/content';
-import { site } from '../data/site';
+import { site, categoryMeta } from '../data/site';
 import { locales } from '../i18n/locales';
 
 const staticRoutes = [
   '/', '/about/', '/author/vikara/', '/affiliate-disclosure/', '/automation/',
   '/blog/', '/contact/', '/privacy-policy/', '/terms/', '/ai-saas/', '/troubleshooting/',
-  ...locales.flatMap((locale) => [`/${locale.toLowerCase()}/`, `/${locale.toLowerCase()}/blog/`]),
+  ...locales.flatMap((locale) => [
+    `/${locale.toLowerCase()}/`, `/${locale.toLowerCase()}/blog/`,
+    `/${locale.toLowerCase()}/about/`, `/${locale.toLowerCase()}/contact/`,
+    ...Object.keys(categoryMeta).map((category) => `/${locale.toLowerCase()}/${category}/`),
+  ]),
 ];
 
 const escapeXml = (value: string) => value
