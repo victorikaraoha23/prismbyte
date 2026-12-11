@@ -19,8 +19,10 @@ export const GET: APIRoute = async () => {
     getPublishedArticles(),
     getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved'),
   ]);
-  const groups = new Map<string, typeof translations>();
-  for (const item of translations) {
+  const publishedArticleIds = new Set(articles.map((article) => article.id));
+  const validTranslations = translations.filter((item) => publishedArticleIds.has(item.data.sourceArticleId));
+  const groups = new Map<string, typeof validTranslations>();
+  for (const item of validTranslations) {
     const group = groups.get(item.data.sourceArticleId) ?? [];
     group.push(item);
     groups.set(item.data.sourceArticleId, group);
@@ -38,7 +40,7 @@ export const GET: APIRoute = async () => {
     return `  <url><loc>${escapeXml(canonical)}</loc><lastmod>${lastmod}</lastmod>${links}</url>`;
   });
 
-  const translatedUrls = translations.map((item) => {
+  const translatedUrls = validTranslations.map((item) => {
     const canonical = `${site.url}/${item.data.locale.toLowerCase()}/blog/${item.data.slug}/`;
     const lastmod = new Date(item.data.updatedDate ?? item.data.publishDate).toISOString().slice(0, 10);
     const source = articles.find((article) => article.id === item.data.sourceArticleId);
