@@ -19,8 +19,12 @@ const copy = {
 const text = copy[locale];
 const translations = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved' && data.locale.toLowerCase() === locale.toLowerCase());
 const recent = translations.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()).slice(0, 3);
+const alternates = [
+  { lang: 'en', href: site.url },
+  ...locales.map((item) => ({ lang: item.toLowerCase(), href: `${site.url}/${item.toLowerCase()}/` })),
+];
 ---
-<BaseLayout title="Prismbyte" description={text.description} canonical={`${site.url}/${locale.toLowerCase()}/`} lang={localeDetails[locale].htmlLang}>
+<BaseLayout title="Prismbyte" description={text.description} canonical={`${site.url}/${locale.toLowerCase()}/`} lang={localeDetails[locale].htmlLang} alternates={alternates}>
   <div class="container">
     <section class="hero" aria-labelledby="hero-title">
       <div>
