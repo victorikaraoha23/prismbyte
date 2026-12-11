@@ -3,6 +3,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import NewsletterPopup from '../components/NewsletterPopup.astro';
 import { site } from '../data/site';
+import { getLocale } from '../i18n/locales';
+import { getUiCopy } from '../i18n/ui';
 import '../styles/global.css';
 
 const {
@@ -26,6 +28,8 @@ const {
 };
 
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const uiLocale = getLocale(lang);
+const copy = getUiCopy(uiLocale);
 
 // Theme initialization: run in <head> to prevent flash of incorrect theme.
 // Reads saved preference, falls back to system preference, then light.
@@ -116,7 +120,7 @@ const organizationJson = {
   </head>
 
   <body>
-    <a href="#main-content" class="sr-only focus-visible">Skip to main content</a>
+    <a href="#main-content" class="sr-only focus-visible">{copy.skip}</a>
     <!-- Google Tag Manager (noscript) -->
     <noscript>
       <iframe
