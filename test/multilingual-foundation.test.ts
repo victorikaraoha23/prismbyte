@@ -35,6 +35,14 @@ test('sitemap and page metadata expose localized alternates', () => {
   assert.match(sitemap, /hreflang/);
   assert.match(layout, /hreflang/);
   assert.match(layout, /<html lang=\{lang\}>/);
+  const localizedHome = read('../src/pages/[locale]/index.astro');
+  const localizedBlog = read('../src/pages/[locale]/blog/index.astro');
+  const englishHome = read('../src/pages/index.astro');
+  const englishBlog = read('../src/pages/blog/index.astro');
+  assert.match(localizedHome, /alternates=\{alternates\}/);
+  assert.match(localizedBlog, /alternates=\{alternates\}/);
+  assert.match(englishHome, /alternates=\[/);
+  assert.match(englishBlog, /alternates=\[/);
 });
 
 test('original English article routes are retained and declare translation alternates', () => {
