@@ -11,8 +11,12 @@ export const localeDetails: Record<Locale, { label: string; nativeLabel: string;
   ja: { label: 'Japanese', nativeLabel: '日本語', htmlLang: 'ja' },
 };
 
+export function getLocale(value: string): Locale | undefined {
+  return locales.find((locale) => locale.toLowerCase() === value.toLowerCase());
+}
+
 export function isLocale(value: string): value is Locale {
-  return (locales as readonly string[]).includes(value);
+  return getLocale(value) !== undefined;
 }
 
 export function localePath(locale: Locale, path: string): string {
