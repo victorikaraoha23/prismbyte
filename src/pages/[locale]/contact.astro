@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { getLocale, localeDetails, locales, type Locale } from '../../i18n/locales';
+
+const locale = getLocale(Astro.params.locale ?? '')!;
+const copy: Record<Locale, { title: string; description: string; eyebrow: string; intro: string; editorial: string; editorialText: string; business: string; businessText: string; response: string }> = {
+  es: { title: 'Contacto', description: 'Contacta con Prismbyte para consultas editoriales, correcciones, colaboraciones o preguntas generales.', eyebrow: 'Contacto', intro: 'Contacta con Prismbyte', editorial: 'Consultas editoriales y correcciones', editorialText: 'Si encuentras un error o tienes información adicional, incluye la URL del artículo y explica el detalle para que podamos revisarlo.', business: 'Colaboraciones y consultas generales', businessText: 'Para propuestas de colaboración u otras preguntas, envía un correo electrónico a', response: 'Respondemos según nuestra disponibilidad. Las consultas comerciales no garantizan cobertura ni recomendaciones.' },
+  'pt-BR': { title: 'Contato', description: 'Entre em contato com a Prismbyte para assuntos editoriais, correções, parcerias ou dúvidas gerais.', eyebrow: 'Contato', intro: 'Fale com a Prismbyte', editorial: 'Dúvidas editoriais e correções', editorialText: 'Se encontrar um erro ou tiver informações adicionais, inclua o URL do artigo e explique o ponto para que possamos analisar.', business: 'Parcerias e dúvidas gerais', businessText: 'Para propostas de parceria ou outras perguntas, envie um e-mail para', response: 'Respondemos conforme nossa disponibilidade. Consultas comerciais não garantem cobertura nem recomendações.' },
+  fr: { title: 'Contact', description: 'Contactez Prismbyte pour toute question éditoriale, correction, proposition de partenariat ou demande générale.', eyebrow: 'Contact', intro: 'Contacter Prismbyte', editorial: 'Questions éditoriales et corrections', editorialText: 'Si vous repérez une erreur ou disposez d’informations complémentaires, indiquez l’URL de l’article et le point concerné afin que nous puissions l’examiner.', business: 'Partenariats et demandes générales', businessText: 'Pour une proposition de partenariat ou toute autre question, écrivez à', response: 'Nous répondons selon nos disponibilités. Une demande commerciale ne garantit ni publication ni recommandation.' },
+  de: { title: 'Kontakt', description: 'Kontaktieren Sie Prismbyte bei redaktionellen Fragen, Korrekturen, Partnerschaftsanfragen oder allgemeinen Anliegen.', eyebrow: 'Kontakt', intro: 'Prismbyte kontaktieren', editorial: 'Redaktionelle Fragen und Korrekturen', editorialText: 'Wenn Sie einen Fehler entdecken oder zusätzliche Belege haben, senden Sie bitte die Artikel-URL und eine Beschreibung des Sachverhalts.', business: 'Partnerschaften und allgemeine Anfragen', businessText: 'Für Partnerschaftsvorschläge oder andere Fragen schreiben Sie an', response: 'Wir antworten im Rahmen unserer Kapazitäten. Geschäftliche Anfragen garantieren weder Berichterstattung noch Empfehlungen.' },
+  ja: { title: 'お問い合わせ', description: '編集に関する質問、訂正、提携のご相談など、Prismbyteへのお問い合わせはこちら。', eyebrow: 'お問い合わせ', intro: 'Prismbyteへのお問い合わせ', editorial: '編集に関する質問・訂正', editorialText: '誤りを見つけた場合や追加情報をお持ちの場合は、記事のURLと該当箇所を添えてお知らせください。内容を確認します。', business: '提携・一般のお問い合わせ', businessText: '提携のご提案やその他のご質問は、次のメールアドレスまでご連絡ください：', response: '返信は対応可能な範囲で行います。商業的なお問い合わせによって記事掲載や推奨が保証されることはありません。' },
+};
+const text = copy[locale];
+const alternates = [{ lang: 'en', href: `${site.url}/contact/` }, ...locales.map((item) => ({ lang: item.toLowerCase(), href: `${site.url}/${item.toLowerCase()}/contact/` }))];
+---
+<BaseLayout title={text.title} description={text.description} canonical={`${site.url}/${locale.toLowerCase()}/contact/`} lang={localeDetails[locale].htmlLang} alternates={alternates}>
+  <div class="container">
+    <header class="page-header"><p class="eyebrow">{text.eyebrow}</p><h1>{text.intro}</h1></header>
+    <article class="static-page">
+      <h2>{text.editorial}</h2><p>{text.editorialText}</p>
+      <h2>{text.business}</h2><p>{text.businessText} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p>{text.response}</p>
+    </article>
+  </div>
+</BaseLayout>
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale: locale.toLowerCase() } })); }
