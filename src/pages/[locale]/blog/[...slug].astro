@@ -7,9 +7,13 @@ import { formatDate } from '../../../lib/content';
 import { getLocale, localeDetails } from '../../../i18n/locales';
 
 export async function getStaticPaths() {
-  const translations = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved');
+  const [translations, sourceArticles] = await Promise.all([
+    getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved'),
+    getCollection('articles', ({ data }) => !data.draft),
+  ]);
+  const publishedSourceIds = new Set(sourceArticles.map((article) => article.id));
   return translations
-    .filter((entry) => entry.data.qaStatus === 'approved')
+    .filter((entry) => publishedSourceIds.has(entry.data.sourceArticleId))
     .map((entry) => ({
       params: { locale: entry.data.locale.toLowerCase(), slug: entry.data.slug },
       props: { translationId: entry.id },
@@ -28,9 +32,13 @@ if (!translation) {
   return Astro.redirect('/404/');
 }
 
-const { Content } = await render(translation);
 const sourceArticles = await getCollection('articles', ({ data }) => !data.draft);
 const sourceArticle = sourceArticles.find((entry) => entry.id === translation.data.sourceArticleId);
+if (!sourceArticle) {
+  return Astro.redirect('/404/');
+}
+
+const { Content } = await render(translation);
 const canonical = `${site.url}/${locale.toLowerCase()}/blog/${translation.data.slug}/`;
 const authorUrl = `${site.url}/author/vikara/`;
 const languageAlternates = [
