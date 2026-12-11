@@ -1,11 +1,13 @@
 ---
-import { locales, localeDetails } from '../i18n/locales';
+import { locales, localeDetails, getLocale } from '../i18n/locales';
+import { getUiCopy } from '../i18n/ui';
 
 const path = Astro.url.pathname;
 const firstSegment = path.split('/').filter(Boolean)[0] ?? '';
-const currentLocale = locales.find((locale) => locale.toLowerCase() === firstSegment.toLowerCase());
+const currentLocale = getLocale(firstSegment);
+const copy = getUiCopy(currentLocale);
 ---
-<nav class="language-switcher" aria-label="Language">
+<nav class="language-switcher" aria-label={copy.language}>
   <span aria-hidden="true">◎</span>
   <a href="/" aria-current={!currentLocale ? 'page' : undefined}>English</a>
   {locales.map((locale) => (
