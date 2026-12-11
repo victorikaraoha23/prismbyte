@@ -1,0 +1,21 @@
+---
+import { locales, localeDetails } from '../i18n/locales';
+
+const path = Astro.url.pathname;
+const firstSegment = path.split('/').filter(Boolean)[0] ?? '';
+const currentLocale = locales.find((locale) => locale.toLowerCase() === firstSegment.toLowerCase());
+---
+<nav class="language-switcher" aria-label="Language">
+  <span aria-hidden="true">◎</span>
+  <a href="/" aria-current={!currentLocale ? 'page' : undefined}>English</a>
+  {locales.map((locale) => (
+    <a href={`/${locale.toLowerCase()}/`} lang={localeDetails[locale].htmlLang} aria-current={currentLocale === locale ? 'page' : undefined}>
+      {localeDetails[locale].nativeLabel}
+    </a>
+  ))}
+</nav>
+<style>
+  .language-switcher { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; padding:.6rem 1rem; font-size:.8rem; border-bottom:1px solid var(--border-color, #ddd); }
+  .language-switcher a { color:inherit; text-decoration:none; opacity:.78; }
+  .language-switcher a[aria-current="page"] { font-weight:700; opacity:1; text-decoration:underline; text-underline-offset:3px; }
+</style>
