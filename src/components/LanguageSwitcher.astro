@@ -22,6 +22,7 @@ const currentLabel = currentLocale
       <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
     </svg>
     <span class="language-picker__current">{currentLabel}</span>
+    <span class="language-picker__code" aria-hidden="true">{currentLocale ? currentLocale.toUpperCase() : 'EN'}</span>
     <svg class="language-picker__chevron" viewBox="0 0 16 16" aria-hidden="true">
       <path d="m4 6 4 4 4-4"></path>
     </svg>
@@ -90,6 +91,13 @@ const currentLabel = currentLocale
   .language-picker[open] .language-picker__trigger {
     border-color: var(--color-primary);
     background: var(--color-primary-soft);
+  }
+
+  .language-picker__code {
+    display: none;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .02em;
   }
 
   .language-picker__globe {
@@ -192,7 +200,41 @@ const currentLabel = currentLocale
     outline-offset: 3px;
   }
 
+  @media (max-width: 1100px) {
+    .language-picker__trigger {
+      gap: .35rem;
+      padding-inline: .65rem;
+    }
+
+    .language-picker__current {
+      display: none;
+    }
+
+    .language-picker__code {
+      display: inline;
+    }
+  }
+
   @media (max-width: 920px) {
+    :global(.header-inner) {
+      gap: .55rem;
+    }
+
+    :global(.brand) {
+      min-width: 0;
+    }
+
+    :global(.brand-logo--mobile) {
+      height: 1.75rem;
+    }
+
+    .language-picker__trigger {
+      width: 2.65rem;
+      min-width: 2.65rem;
+      min-height: 2.65rem;
+      padding: .5rem;
+    }
+
     .language-picker__menu {
       right: 0;
     }
