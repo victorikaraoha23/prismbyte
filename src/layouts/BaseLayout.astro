@@ -12,6 +12,8 @@ const {
   image,
   publishedDate,
   modifiedDate,
+  lang = 'en',
+  alternates = [],
 } = Astro.props as {
   title?: string;
   description?: string;
@@ -19,6 +21,8 @@ const {
   image?: string;
   publishedDate?: string | Date;
   modifiedDate?: string | Date;
+  lang?: string;
+  alternates?: Array<{ lang: string; href: string }>;
 };
 
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
@@ -39,7 +43,7 @@ const organizationJson = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -97,6 +101,10 @@ const organizationJson = {
     <!-- End Google AdSense -->
 
     <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />)}
+    {alternates.find((alternate) => alternate.lang === 'en') && (
+      <link rel="alternate" hreflang="x-default" href={alternates.find((alternate) => alternate.lang === 'en')?.href} />
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
 
     <title>{pageTitle}</title>
