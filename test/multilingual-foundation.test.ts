@@ -24,6 +24,8 @@ test('localized article routes only render approved translations', () => {
   const route = read('../src/pages/[locale]/blog/[...slug].astro');
   assert.match(route, /data\.qaStatus === 'approved'/);
   assert.match(route, /sourceArticleId/);
+  assert.match(route, /publishedSourceIds\.has\(entry\.data\.sourceArticleId\)/);
+  assert.match(route, /if \(!sourceArticle\)/);
 });
 
 test('sitemap and page metadata expose localized alternates', () => {
