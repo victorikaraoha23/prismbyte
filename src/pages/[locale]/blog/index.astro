@@ -17,8 +17,12 @@ const copy = {
 const text = copy[locale];
 const entries = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved' && data.locale.toLowerCase() === locale.toLowerCase());
 const articles = entries.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const alternates = [
+  { lang: 'en', href: `${site.url}/blog/` },
+  ...locales.map((item) => ({ lang: item.toLowerCase(), href: `${site.url}/${item.toLowerCase()}/blog/` })),
+];
 ---
-<BaseLayout title={text.title} description={text.heading} canonical={`${site.url}/${locale.toLowerCase()}/blog/`} lang={localeDetails[locale].htmlLang}>
+<BaseLayout title={text.title} description={text.heading} canonical={`${site.url}/${locale.toLowerCase()}/blog/`} lang={localeDetails[locale].htmlLang} alternates={alternates}>
   <div class="container">
     <header class="page-header"><p class="eyebrow">Prismbyte</p><h1>{text.heading}</h1></header>
     {articles.length ? <section class="article-grid" aria-label={text.title}>{articles.map((entry) => <article class="featured-story"><h2><a href={`/${locale.toLowerCase()}/blog/${entry.data.slug}/`}>{entry.data.title}</a></h2><p>{entry.data.description}</p></article>)}</section> : <div class="empty-state"><p>{text.empty}</p></div>}
