@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { getLocale, localeDetails, locales, type Locale } from '../../i18n/locales';
+
+const locale = getLocale(Astro.params.locale ?? '')!;
+const copy: Record<Locale, { title: string; description: string; eyebrow: string; intro: string; mission: string; principles: string; principlesText: string; contact: string; contactText: string }> = {
+  es: { title: 'Acerca de Prismbyte', description: 'Conoce la misión editorial de Prismbyte y nuestro enfoque de educación independiente sobre software.', eyebrow: 'Acerca de Prismbyte', intro: 'Orientación independiente para tomar mejores decisiones sobre software.', mission: 'Prismbyte ayuda a fundadores independientes y pequeñas empresas digitales a tomar decisiones más claras sobre software. Cubrimos IA, SaaS, automatización y resolución de problemas con un enfoque práctico y sin perseguir cada novedad.', principles: 'Nuestro enfoque editorial', principlesText: 'Priorizamos consejos útiles, explicamos las ventajas y limitaciones de cada opción, identificamos los ejemplos hipotéticos y señalamos las relaciones de afiliación. La asistencia de IA puede apoyar la redacción, pero no sustituye las fuentes ni demuestra pruebas prácticas.', contact: 'Correcciones y comentarios', contactText: 'Agradecemos las correcciones respaldadas por pruebas y las sugerencias de temas. Escríbenos e incluye la URL del artículo correspondiente.' },
+  'pt-BR': { title: 'Sobre a Prismbyte', description: 'Conheça a missão editorial da Prismbyte e nossa abordagem independente sobre software.', eyebrow: 'Sobre a Prismbyte', intro: 'Orientação independente para decisões melhores sobre software.', mission: 'A Prismbyte ajuda empreendedores independentes e pequenas empresas digitais a tomar decisões mais claras sobre software. Abordamos IA, SaaS, automação e solução de problemas com foco prático, sem seguir toda novidade.', principles: 'Nossa abordagem editorial', principlesText: 'Priorizamos orientações úteis, explicamos vantagens e limitações, identificamos exemplos hipotéticos e informamos relações de afiliados. Ferramentas de IA podem apoiar a redação, mas não substituem fontes nem comprovam testes práticos.', contact: 'Correções e sugestões', contactText: 'Recebemos correções fundamentadas e sugestões de pauta. Entre em contato e inclua o URL do artigo relevante.' },
+  fr: { title: 'À propos de Prismbyte', description: 'Découvrez la mission éditoriale de Prismbyte et notre approche indépendante des logiciels.', eyebrow: 'À propos de Prismbyte', intro: 'Des conseils indépendants pour mieux choisir ses logiciels.', mission: 'Prismbyte aide les entrepreneurs indépendants et les petites entreprises en ligne à prendre des décisions logicielles plus éclairées. Nous abordons l’IA, le SaaS, l’automatisation et le dépannage avec une approche pratique, sans suivre chaque nouveauté.', principles: 'Notre approche éditoriale', principlesText: 'Nous privilégions les conseils utiles, expliquons les avantages et les limites, identifions les exemples hypothétiques et signalons les liens d’affiliation. Les outils d’IA peuvent aider à la rédaction, mais ne remplacent ni les sources ni les tests pratiques.', contact: 'Corrections et commentaires', contactText: 'Nous accueillons les corrections étayées et les suggestions de sujets. Contactez-nous en indiquant l’URL de l’article concerné.' },
+  de: { title: 'Über Prismbyte', description: 'Erfahren Sie mehr über die redaktionelle Mission von Prismbyte und unseren unabhängigen Ansatz für Softwarewissen.', eyebrow: 'Über Prismbyte', intro: 'Unabhängige Orientierung für bessere Softwareentscheidungen.', mission: 'Prismbyte unterstützt Solo-Gründer und kleine Online-Unternehmen dabei, fundierte Softwareentscheidungen zu treffen. Wir behandeln KI, SaaS, Automatisierung und Fehlerbehebung praxisnah, statt jedem Trend hinterherzulaufen.', principles: 'Unsere redaktionellen Grundsätze', principlesText: 'Wir legen Wert auf nützliche Hinweise, erläutern Vorteile und Grenzen, kennzeichnen hypothetische Beispiele und legen Affiliate-Beziehungen offen. KI-Tools können beim Schreiben helfen, ersetzen aber keine Quellen und belegen keine praktischen Produkttests.', contact: 'Korrekturen und Feedback', contactText: 'Wir freuen uns über belegte Korrekturen und Themenvorschläge. Schreiben Sie uns und nennen Sie die URL des betreffenden Artikels.' },
+  ja: { title: 'Prismbyteについて', description: 'Prismbyteの編集方針と、ソフトウェアに関する独立した情報発信の取り組みを紹介します。', eyebrow: 'Prismbyteについて', intro: 'ソフトウェア選びを明確にする、独立した実践的な情報。', mission: 'Prismbyteは、個人事業主や小規模なオンラインビジネスが、より適切なソフトウェアの判断を行えるよう支援します。AI、SaaS、自動化、トラブルシューティングを、流行に左右されない実務的な視点で扱います。', principles: '編集方針', principlesText: '読者に役立つ情報を優先し、選択肢の利点と制約を説明します。仮定の事例はその旨を明記し、アフィリエイト関係も開示します。AIツールは執筆を補助する場合がありますが、情報源や実機検証の代わりにはなりません。', contact: '訂正・ご意見', contactText: '根拠のある訂正やテーマの提案を歓迎します。該当する記事のURLを添えてご連絡ください。' },
+};
+const text = copy[locale];
+const alternates = [{ lang: 'en', href: `${site.url}/about/` }, ...locales.map((item) => ({ lang: item.toLowerCase(), href: `${site.url}/${item.toLowerCase()}/about/` }))];
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale: locale.toLowerCase() } })); }
+---
+<BaseLayout title={text.title} description={text.description} canonical={`${site.url}/${locale.toLowerCase()}/about/`} lang={localeDetails[locale].htmlLang} alternates={alternates}>
+  <div class="container">
+    <header class="page-header"><p class="eyebrow">{text.eyebrow}</p><h1>{text.intro}</h1></header>
+    <article class="static-page">
+      <p>{text.mission}</p>
+      <h2>{text.principles}</h2>
+      <p>{text.principlesText}</p>
+      <h2>{text.contact}</h2>
+      <p>{text.contactText} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categoryMeta, site } from '../../data/site';
+import { getLocale, localeDetails, locales, type Locale } from '../../i18n/locales';
+
+type CategoryKey = keyof typeof categoryMeta;
+const category = Astro.params.category as CategoryKey;
+const locale = getLocale(Astro.params.locale ?? '')!;
+const meta = categoryMeta[category];
+const copy: Record<Locale, Record<CategoryKey, { eyebrow: string; title: string; description: string; emptyTitle: string; empty: string }>> = {
+  es: {
+    'ai-saas': { eyebrow: 'Categoría', title: 'IA y SaaS', description: 'Descubre herramientas de IA y software SaaS, compara opciones y toma decisiones prácticas para tu negocio.', emptyTitle: 'Próximamente habrá más contenido', empty: 'Estamos preparando artículos sobre herramientas de IA, plataformas SaaS y decisiones de software para equipos pequeños.' },
+    automation: { eyebrow: 'Categoría', title: 'Automatización', description: 'Guías prácticas para automatizar tareas repetitivas, simplificar operaciones y ahorrar tiempo sin añadir complejidad.', emptyTitle: 'Próximamente habrá más contenido', empty: 'Estamos preparando guías de automatización y flujos de trabajo para operaciones más eficientes.' },
+    troubleshooting: { eyebrow: 'Categoría', title: 'Solución de problemas', description: 'Soluciones técnicas, pasos de depuración y consejos de implementación para resolver problemas de software.', emptyTitle: 'Próximamente habrá más contenido', empty: 'Estamos preparando soluciones y guías prácticas para problemas habituales de software.' },
+  },
+  'pt-BR': {
+    'ai-saas': { eyebrow: 'Categoria', title: 'IA e SaaS', description: 'Conheça ferramentas de IA e softwares SaaS, compare opções e tome decisões práticas para o seu negócio.', emptyTitle: 'Novos conteúdos em breve', empty: 'Estamos preparando artigos sobre ferramentas de IA, plataformas SaaS e decisões de software para pequenas equipes.' },
+    automation: { eyebrow: 'Categoria', title: 'Automação', description: 'Guias práticos para automatizar tarefas repetitivas, simplificar operações e economizar tempo sem adicionar complexidade.', emptyTitle: 'Novos conteúdos em breve', empty: 'Estamos preparando guias de automação e fluxos de trabalho para operações mais eficientes.' },
+    troubleshooting: { eyebrow: 'Categoria', title: 'Solução de problemas', description: 'Soluções técnicas, etapas de depuração e orientações de implementação para resolver problemas de software.', emptyTitle: 'Novos conteúdos em breve', empty: 'Estamos preparando soluções e guias práticos para problemas comuns de software.' },
+  },
+  fr: {
+    'ai-saas': { eyebrow: 'Catégorie', title: 'IA et SaaS', description: 'Découvrez des outils d’IA et des logiciels SaaS, comparez les options et prenez des décisions adaptées à votre activité.', emptyTitle: 'De nouveaux contenus bientôt', empty: 'Nous préparons des articles sur les outils d’IA, les plateformes SaaS et les choix logiciels des petites équipes.' },
+    automation: { eyebrow: 'Catégorie', title: 'Automatisation', description: 'Des guides pratiques pour automatiser les tâches répétitives, simplifier les opérations et gagner du temps sans complexité inutile.', emptyTitle: 'De nouveaux contenus bientôt', empty: 'Nous préparons des guides d’automatisation et des flux de travail pour améliorer vos opérations.' },
+    troubleshooting: { eyebrow: 'Catégorie', title: 'Dépannage', description: 'Des solutions techniques, des étapes de diagnostic et des conseils de mise en œuvre pour résoudre les problèmes logiciels.', emptyTitle: 'De nouveaux contenus bientôt', empty: 'Nous préparons des solutions et des guides pratiques pour les problèmes logiciels courants.' },
+  },
+  de: {
+    'ai-saas': { eyebrow: 'Kategorie', title: 'KI & SaaS', description: 'Entdecken Sie KI-Tools und SaaS-Software, vergleichen Sie Optionen und treffen Sie fundierte Entscheidungen für Ihr Unternehmen.', emptyTitle: 'Weitere Inhalte folgen', empty: 'Wir bereiten Artikel zu KI-Tools, SaaS-Plattformen und Softwareentscheidungen für kleine Teams vor.' },
+    automation: { eyebrow: 'Kategorie', title: 'Automatisierung', description: 'Praxisnahe Anleitungen, um wiederkehrende Aufgaben zu automatisieren, Abläufe zu vereinfachen und Zeit zu sparen.', emptyTitle: 'Weitere Inhalte folgen', empty: 'Wir bereiten Automatisierungsleitfäden und Workflows für effizientere Abläufe vor.' },
+    troubleshooting: { eyebrow: 'Kategorie', title: 'Fehlerbehebung', description: 'Technische Lösungen, Debugging-Schritte und Umsetzungshinweise für Softwareprobleme im Arbeitsalltag.', emptyTitle: 'Weitere Inhalte folgen', empty: 'Wir bereiten praktische Lösungen und Anleitungen für häufige Softwareprobleme vor.' },
+  },
+  ja: {
+    'ai-saas': { eyebrow: 'カテゴリー', title: 'AI・SaaS', description: 'AIツールやSaaSを紹介・比較し、ビジネスに役立つソフトウェア選びをサポートします。', emptyTitle: '記事を準備中です', empty: 'AIツール、SaaSプラットフォーム、小規模チームのソフトウェア選定に関する記事を準備しています。' },
+    automation: { eyebrow: 'カテゴリー', title: '自動化', description: '繰り返し作業を自動化し、業務をシンプルにして時間を節約するための実践ガイドです。', emptyTitle: '記事を準備中です', empty: '業務を効率化する自動化ガイドやワークフローを準備しています。' },
+    troubleshooting: { eyebrow: 'カテゴリー', title: 'トラブルシューティング', description: '日々の業務を妨げるソフトウェアの問題に対する技術的な解決策と実装手順を紹介します。', emptyTitle: '記事を準備中です', empty: 'よくあるソフトウェアの問題に対応する解決策と実践ガイドを準備しています。' },
+  },
+};
+const text = copy[locale][category];
+const articles = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved' && data.locale.toLowerCase() === locale.toLowerCase() && data.category === category);
+const sorted = articles.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const alternates = [
+  { lang: 'en', href: `${site.url}${meta.href}` },
+  ...locales.map((item) => ({ lang: item.toLowerCase(), href: `${site.url}/${item.toLowerCase()}/${category}/` })),
+];
+export function getStaticPaths() {
+  return locales.flatMap((locale) => Object.keys(categoryMeta).map((category) => ({
+    params: { locale: locale.toLowerCase(), category },
+  })));
+}
+---
+<BaseLayout title={text.title} description={text.description} canonical={`${site.url}/${locale.toLowerCase()}/${category}/`} lang={localeDetails[locale].htmlLang} alternates={alternates}>
+  <div class="container">
+    <header class="page-header">
+      <p class="eyebrow">{text.eyebrow}</p>
+      <h1>{text.title}</h1>
+      <p>{text.description}</p>
+    </header>
+    {sorted.length ? (
+      <section class="article-grid" aria-label={text.title}>
+        {sorted.map((article) => (
+          <article class="article-card">
+            <span class="tag">{text.title}</span>
+            <h2><a href={`/${locale.toLowerCase()}/blog/${article.data.slug}/`}>{article.data.title}</a></h2>
+            <p>{article.data.description}</p>
+            <time datetime={article.data.publishDate.toISOString()}>{new Intl.DateTimeFormat(localeDetails[locale].htmlLang, { year: 'numeric', month: 'short', day: 'numeric' }).format(article.data.publishDate)}</time>
+          </article>
+        ))}
+      </section>
+    ) : (
+      <div class="empty-state"><h2>{text.emptyTitle}</h2><p>{text.empty}</p></div>
+    )}
+  </div>
+</BaseLayout>
+

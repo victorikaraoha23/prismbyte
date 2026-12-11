@@ -12,7 +12,7 @@ const localizedNavItems = navItems.slice(1).map((item) => {
     : item.href === '/automation/' ? 'automation'
     : item.href === '/troubleshooting/' ? 'troubleshooting'
     : item.href === '/about/' ? 'about' : 'contact';
-  const href = locale && item.href === '/blog/' ? `/${locale.toLowerCase()}/blog/` : item.href;
+  const href = locale ? `/${locale.toLowerCase()}${item.href}` : item.href;
   return { href, label: copy[key] };
 });
 const localizedLegalLinks = legalLinks.map((item) => ({

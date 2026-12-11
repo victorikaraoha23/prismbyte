@@ -15,8 +15,7 @@ const localizedNavItems = navItems.map((item) => {
     : item.href === '/automation/' ? 'automation'
     : item.href === '/troubleshooting/' ? 'troubleshooting'
     : item.href === '/about/' ? 'about' : 'contact';
-  const href = locale && item.href === '/' ? `/${locale.toLowerCase()}/`
-    : locale && item.href === '/blog/' ? `/${locale.toLowerCase()}/blog/` : item.href;
+  const href = locale ? `/${locale.toLowerCase()}${item.href}` : item.href;
   return { href, label: copy[key] };
 });
 ---
