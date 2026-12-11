@@ -4,7 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AffiliateDisclosure from '../../../components/AffiliateDisclosure.astro';
 import { categoryMeta, site } from '../../../data/site';
 import { formatDate } from '../../../lib/content';
-import { getLocale, localeDetails, type Locale } from '../../../i18n/locales';
+import { getLocale, localeDetails } from '../../../i18n/locales';
 
 export async function getStaticPaths() {
   const translations = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved');
@@ -22,7 +22,7 @@ if (!locale) {
   return Astro.redirect('/404/');
 }
 
-const translations = await getCollection('translations', ({ data }) => !data.draft);
+const translations = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved');
 const translation = translations.find(
   (entry) => entry.data.locale.toLowerCase() === locale.toLowerCase() && entry.data.slug === slug,
 );
