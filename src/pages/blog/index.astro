@@ -3,11 +3,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getPublishedArticles } from '../../lib/content';
 import { site } from '../../data/site';
+import { locales } from '../../i18n/locales';
 
 const articles = await getPublishedArticles();
+const alternates = locales.map((locale) => ({ lang: locale.toLowerCase(), href: `${site.url}/${locale.toLowerCase()}/blog/` }));
 ---
 
-<BaseLayout title="Blog" description="Explore practical AI, SaaS, automation, and troubleshooting guidance from Prismbyte." canonical={`${site.url}/blog/`}>
+<BaseLayout title="Blog" description="Explore practical AI, SaaS, automation, and troubleshooting guidance from Prismbyte." canonical={`${site.url}/blog/`} alternates={[{ lang: 'en', href: `${site.url}/blog/` }, ...alternates]}>
   <div class="container">
     <header class="page-header">
       <p class="eyebrow">Prismbyte blog</p>

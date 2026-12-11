@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+import { getLocale, localeDetails, locales } from '../../i18n/locales';
+
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale: locale.toLowerCase() } })); }
+
+const localeParam = Astro.params.locale ?? '';
+const locale = getLocale(localeParam)!;
+
+const copy = {
+  es: { eyebrow: 'Educación independiente sobre software', title: 'Decisiones claras. Software más inteligente. Mejores negocios.', description: 'Prismbyte ayuda a fundadores independientes y pequeñas empresas a descubrir herramientas de IA, SaaS y automatización con consejos prácticos y sin ruido.', blog: 'Leer el blog', latest: 'Artículos traducidos', browse: 'Ver todos los artículos', focus: 'Lo que cubrimos' },
+  'pt-BR': { eyebrow: 'Educação independente sobre software', title: 'Escolhas claras. Software mais inteligente. Negócios melhores.', description: 'A Prismbyte ajuda empreendedores independentes e pequenas empresas a encontrar soluções práticas de IA, SaaS e automação, sem excesso de informação.', blog: 'Ler o blog', latest: 'Artigos traduzidos', browse: 'Ver todos os artigos', focus: 'O que abordamos' },
+  fr: { eyebrow: 'Éducation logicielle indépendante', title: 'Des choix clairs. Des logiciels plus intelligents. De meilleures entreprises.', description: 'Prismbyte aide les entrepreneurs indépendants et les petites entreprises à découvrir des solutions pratiques d’IA, de SaaS et d’automatisation.', blog: 'Lire le blog', latest: 'Articles traduits', browse: 'Voir tous les articles', focus: 'Nos sujets' },
+  de: { eyebrow: 'Unabhängige Softwarebildung', title: 'Klare Entscheidungen. Intelligentere Software. Besseres Geschäft.', description: 'Prismbyte unterstützt Gründer und kleine Unternehmen dabei, praktische KI-, SaaS- und Automatisierungslösungen zu finden.', blog: 'Blog lesen', latest: 'Übersetzte Artikel', browse: 'Alle Artikel ansehen', focus: 'Unsere Themen' },
+  ja: { eyebrow: '独立系ソフトウェア情報', title: '明確な選択。よりスマートなソフトウェア。より良いビジネス。', description: 'Prismbyteは、個人事業主や小規模企業がAI、SaaS、自動化を実務に役立てるための情報を提供します。', blog: 'ブログを読む', latest: '翻訳記事', browse: 'すべての記事を見る', focus: '主なテーマ' },
+};
+const text = copy[locale];
+const translations = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved' && data.locale.toLowerCase() === locale.toLowerCase());
+const recent = translations.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()).slice(0, 3);
+const alternates = [
+  { lang: 'en', href: site.url },
+  ...locales.map((item) => ({ lang: item.toLowerCase(), href: `${site.url}/${item.toLowerCase()}/` })),
+];
+---
+<BaseLayout title="Prismbyte" description={text.description} canonical={`${site.url}/${locale.toLowerCase()}/`} lang={localeDetails[locale].htmlLang} alternates={alternates}>
+  <div class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="hero__eyebrow">{text.eyebrow}</p>
+        <h1 id="hero-title">{text.title}</h1>
+        <p class="lead">{text.description}</p>
+        <div class="hero-actions"><a class="button button--primary" href={`/${locale.toLowerCase()}/blog/`}>{text.blog}</a></div>
+      </div>
+      <aside class="hero-panel"><h2>{text.focus}</h2><ul><li>AI and SaaS tools</li><li>Business automation</li><li>Software troubleshooting</li></ul></aside>
+    </section>
+    <section class="section">
+      <div class="section-header"><h2>{text.latest}</h2><a href={`/${locale.toLowerCase()}/blog/`}>{text.browse}</a></div>
+      {recent.length ? <div class="article-grid">{recent.map((entry) => <article class="featured-story"><h3><a href={`/${locale.toLowerCase()}/blog/${entry.data.slug}/`}>{entry.data.title}</a></h3><p>{entry.data.description}</p></article>)}</div> : <div class="empty-state"><p>{text.description}</p></div>}
+    </section>
+  </div>
+</BaseLayout>

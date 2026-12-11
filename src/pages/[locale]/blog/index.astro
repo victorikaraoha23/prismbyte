@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { site } from '../../../data/site';
+import { getLocale, localeDetails, locales } from '../../../i18n/locales';
+
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale: locale.toLowerCase() } })); }
+
+const locale = getLocale(Astro.params.locale ?? '')!;
+const copy = {
+  es: { title: 'Blog', heading: 'Ideas útiles sobre software y soluciones prácticas.', empty: 'Todavía no hay artículos traducidos aprobados.' },
+  'pt-BR': { title: 'Blog', heading: 'Ideias úteis sobre software e soluções práticas.', empty: 'Ainda não há artigos traduzidos e aprovados.' },
+  fr: { title: 'Blog', heading: 'Conseils logiciels utiles et solutions concrètes.', empty: 'Aucun article traduit et approuvé pour le moment.' },
+  de: { title: 'Blog', heading: 'Nützliche Softwareideen und praktische Lösungen.', empty: 'Noch keine freigegebenen Übersetzungen vorhanden.' },
+  ja: { title: 'ブログ', heading: 'ソフトウェアの実用的なヒントと解決策。', empty: '承認済みの翻訳記事はまだありません。' },
+};
+const text = copy[locale];
+const entries = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved' && data.locale.toLowerCase() === locale.toLowerCase());
+const articles = entries.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const alternates = [
+  { lang: 'en', href: `${site.url}/blog/` },
+  ...locales.map((item) => ({ lang: item.toLowerCase(), href: `${site.url}/${item.toLowerCase()}/blog/` })),
+];
+---
+<BaseLayout title={text.title} description={text.heading} canonical={`${site.url}/${locale.toLowerCase()}/blog/`} lang={localeDetails[locale].htmlLang} alternates={alternates}>
+  <div class="container">
+    <header class="page-header"><p class="eyebrow">Prismbyte</p><h1>{text.heading}</h1></header>
+    {articles.length ? <section class="article-grid" aria-label={text.title}>{articles.map((entry) => <article class="featured-story"><h2><a href={`/${locale.toLowerCase()}/blog/${entry.data.slug}/`}>{entry.data.title}</a></h2><p>{entry.data.description}</p></article>)}</section> : <div class="empty-state"><p>{text.empty}</p></div>}
+  </div>
+</BaseLayout>

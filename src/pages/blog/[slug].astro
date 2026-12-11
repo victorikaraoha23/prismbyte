@@ -72,12 +72,14 @@ const breadcrumbJsonLd = {
   ],
 };
 
+const translations = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved' && data.sourceArticleId === article.id);
+const languageAlternates = translations.map((entry) => ({ lang: entry.data.locale.toLowerCase(), href: `${site.url}/${entry.data.locale.toLowerCase()}/blog/${entry.data.slug}/` }));
 const relatedArticles = articles
   .filter((entry) => entry.id !== article.id && entry.data.category === article.data.category)
   .slice(0, 3);
 ---
 
-<BaseLayout title={article.data.title} description={article.data.description} canonical={canonical} publishedDate={article.data.publishDate} modifiedDate={article.data.updatedDate ?? article.data.publishDate}>
+<BaseLayout title={article.data.title} description={article.data.description} canonical={canonical} alternates={[{ lang: 'en', href: canonical }, ...languageAlternates]} publishedDate={article.data.publishDate} modifiedDate={article.data.updatedDate ?? article.data.publishDate}>
   <article class="container article-layout">
     <header class="article-header">
       <nav class="breadcrumb" aria-label="Breadcrumb">

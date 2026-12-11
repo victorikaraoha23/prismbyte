@@ -16,8 +16,8 @@ export function getCategoryMeta(category: string) {
   };
 }
 
-export function formatDate(value: Date | string) {
-  return new Intl.DateTimeFormat('en', {
+export function formatDate(value: Date | string, locale = 'en') {
+  return new Intl.DateTimeFormat(locale, {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
