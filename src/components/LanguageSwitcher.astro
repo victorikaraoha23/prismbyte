@@ -6,18 +6,195 @@ const path = Astro.url.pathname;
 const firstSegment = path.split('/').filter(Boolean)[0] ?? '';
 const currentLocale = getLocale(firstSegment);
 const copy = getUiCopy(currentLocale);
+const currentLabel = currentLocale
+  ? localeDetails[currentLocale].nativeLabel
+  : 'English';
 ---
-<nav class="language-switcher" aria-label={copy.language}>
-  <span aria-hidden="true">◎</span>
-  <a href="/" aria-current={!currentLocale ? 'page' : undefined}>English</a>
-  {locales.map((locale) => (
-    <a href={`/${locale.toLowerCase()}/`} lang={localeDetails[locale].htmlLang} aria-current={currentLocale === locale ? 'page' : undefined}>
-      {localeDetails[locale].nativeLabel}
+
+<details class="language-picker">
+  <summary
+    class="language-picker__trigger"
+    aria-label={`${copy.language}: ${currentLabel}`}
+    title={copy.language}
+  >
+    <svg class="language-picker__globe" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+    </svg>
+    <span class="language-picker__current">{currentLabel}</span>
+    <svg class="language-picker__chevron" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="m4 6 4 4 4-4"></path>
+    </svg>
+  </summary>
+
+  <div class="language-picker__menu">
+    <p class="language-picker__heading">{copy.language}</p>
+    <a
+      class="language-picker__option"
+      href="/"
+      lang="en"
+      aria-current={!currentLocale ? 'page' : undefined}
+    >
+      <span class="language-picker__option-name">English</span>
+      { !currentLocale && <span class="language-picker__check" aria-hidden="true">✓</span> }
     </a>
-  ))}
-</nav>
+    {locales.map((locale) => (
+      <a
+        class="language-picker__option"
+        href={`/${locale.toLowerCase()}/`}
+        lang={localeDetails[locale].htmlLang}
+        aria-current={currentLocale === locale ? 'page' : undefined}
+      >
+        <span class="language-picker__option-copy">
+          <span class="language-picker__option-name">{localeDetails[locale].nativeLabel}</span>
+          <span class="language-picker__option-english">{localeDetails[locale].label}</span>
+        </span>
+        {currentLocale === locale && <span class="language-picker__check" aria-hidden="true">✓</span>}
+      </a>
+    ))}
+  </div>
+</details>
+
 <style>
-  .language-switcher { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; padding:.6rem 1rem; font-size:.8rem; border-bottom:1px solid var(--border-color, #ddd); }
-  .language-switcher a { color:inherit; text-decoration:none; opacity:.78; }
-  .language-switcher a[aria-current="page"] { font-weight:700; opacity:1; text-decoration:underline; text-underline-offset:3px; }
+  .language-picker {
+    position: relative;
+    flex: 0 0 auto;
+    z-index: 30;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  .language-picker__trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 2.65rem;
+    padding: .55rem .8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    list-style: none;
+    font-size: .86rem;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: border-color .2s ease, background .2s ease;
+  }
+
+  .language-picker__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .language-picker__trigger:hover,
+  .language-picker[open] .language-picker__trigger {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+
+  .language-picker__globe {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: 0 0 auto;
+  }
+
+  .language-picker__chevron {
+    width: .8rem;
+    height: .8rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s ease;
+  }
+
+  .language-picker[open] .language-picker__chevron {
+    transform: rotate(180deg);
+  }
+
+  .language-picker__menu {
+    position: absolute;
+    top: calc(100% + .65rem);
+    right: 0;
+    width: min(17rem, calc(100vw - 2rem));
+    padding: .55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-bg);
+    box-shadow: var(--shadow-soft);
+    z-index: 80;
+  }
+
+  .language-picker__heading {
+    margin: .35rem .65rem .45rem;
+    color: var(--color-text-muted);
+    font-size: .7rem;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+
+  .language-picker__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 2.8rem;
+    padding: .5rem .65rem;
+    border-radius: .65rem;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+  }
+
+  .language-picker__option:hover,
+  .language-picker__option:focus-visible {
+    background: var(--color-primary-soft);
+    color: var(--color-text);
+  }
+
+  .language-picker__option[aria-current="page"] {
+    background: var(--color-primary-soft);
+    color: var(--color-text);
+  }
+
+  .language-picker__option-copy {
+    display: grid;
+    gap: .08rem;
+  }
+
+  .language-picker__option-name {
+    font-size: .9rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .language-picker__option-english {
+    color: var(--color-text-muted);
+    font-size: .72rem;
+    line-height: 1.25;
+  }
+
+  .language-picker__check {
+    color: var(--color-primary);
+    font-size: .95rem;
+    font-weight: 800;
+  }
+
+  .language-picker:focus-within .language-picker__trigger:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 920px) {
+    .language-picker__menu {
+      right: 0;
+    }
+  }
 </style>
