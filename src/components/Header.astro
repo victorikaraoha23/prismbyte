@@ -1,5 +1,6 @@
 ---
 import { navItems } from '../data/site';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
 const { pathname } = Astro.url;
 ---
@@ -47,6 +48,7 @@ const { pathname } = Astro.url;
         </a>
       ))}
     </nav>
+    <LanguageSwitcher />
   </div>
 </header>
 
