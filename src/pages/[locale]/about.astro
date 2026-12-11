@@ -13,3 +13,17 @@ const copy: Record<Locale, { title: string; description: string; eyebrow: string
 };
 const text = copy[locale];
 const alternates = [{ lang: 'en', href: `${site.url}/about/` }, ...locales.map((item) => ({ lang: item.toLowerCase(), href: `${site.url}/${item.toLowerCase()}/about/` }))];
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale: locale.toLowerCase() } })); }
+---
+<BaseLayout title={text.title} description={text.description} canonical={`${site.url}/${locale.toLowerCase()}/about/`} lang={localeDetails[locale].htmlLang} alternates={alternates}>
+  <div class="container">
+    <header class="page-header"><p class="eyebrow">{text.eyebrow}</p><h1>{text.intro}</h1></header>
+    <article class="static-page">
+      <p>{text.mission}</p>
+      <h2>{text.principles}</h2>
+      <p>{text.principlesText}</p>
+      <h2>{text.contact}</h2>
+      <p>{text.contactText} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </article>
+  </div>
+</BaseLayout>
