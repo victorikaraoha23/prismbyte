@@ -10,8 +10,9 @@ The initial non-English locales are Spanish (`es`), Brazilian Portuguese (`pt-BR
 - Localized articles live in `src/content/translations/{locale}/`.
 - Each translation records `sourceArticleId`, `locale`, its localized `slug`, localized SEO title/description, and publication metadata.
 - A translation is excluded from static output while `draft: true`.
-- Do not create a translation until the source article has been approved and published.
-- Do not publish or index machine translations until language QA and technical QA are complete.
+- For historical backfill, translate only English articles whose source frontmatter has `draft: false`; exclude test and draft content.
+- For new articles, translation generation may run before review so the English article and all five locale drafts can be reviewed as one bundle. No locale is publishable until the single English approval is recorded.
+- Do not publish or index translations until all five locale translations pass fidelity QA and the unified publication checks complete.
 
 ## URL contract
 
@@ -35,14 +36,14 @@ Locale URL segments are lowercase even though the BCP 47 content locale for Braz
 
 ## Publishing integration
 
-The existing English workflow remains the source of truth and retains its Telegram approval gate. Localization is a separate workflow triggered only after the source article is approved and published. Translation approval must be independent; a source approval must never imply translation approval. The existing GitHub Actions and Cloudflare deployment path remains the deployment mechanism.
+The existing English workflow remains the source of truth. It invokes the localization workflow to generate all five locale drafts, then presents one English review package. The editor reviews the English article and approves once; that decision authorizes the English article plus all five QA-passed translations as one atomic publication bundle. Individual translation approval commands are disabled and must not create a second review gate. The existing GitHub repository, GitHub Actions and Cloudflare deployment path remain the only publishing mechanism.
 
 ## Rollout gates
 
 - Gate 1: content schema, locale routing, canonical/hreflang and test coverage.
 - Gate 2: localized homepage, blog index, category pages, navigation and language selector.
-- Gate 3: dedicated n8n translation, QA and Telegram approval workflow.
-- Gate 4: pilot a small set of proven English articles, verify rendered pages and sitemap.
-- Gate 5: Search Console monitoring by locale before scaling the archive.
+- Gate 3: n8n translation and independent fidelity QA for all five locales, returned as one bundle.
+- Gate 4: one approval publishes English plus all five translations atomically; verify rendered locale pages, reciprocal hreflang, canonicals and sitemap.
+- Gate 5: idempotent historical backfill of published English articles, followed by Search Console monitoring by locale.
 
 No translated pages should be indexed until all relevant gates for that page type are complete.
