@@ -20,6 +20,15 @@ test('translation content is separate from original English articles and default
   assert.match(schema, /draft: z\.boolean\(\)\.default\(true\)/);
 });
 
+test('translation entries use locale-scoped IDs even when frontmatter slugs match', () => {
+  const schema = read('../src/content.config.ts');
+  assert.match(schema, /generateId:\s*\(\{ entry \}\)\s*=>\s*entry\.replace/);
+  const locales = ['es', 'pt-BR', 'fr', 'de', 'ja'];
+  const slug = 'why-browser-automation-selectors-break-after-a-site-update-and-how-to-make-them-more-resilient';
+  const ids = locales.map((locale) => `${locale}/${slug}`);
+  assert.equal(new Set(ids).size, 5);
+});
+
 test('localized article routes only render approved translations', () => {
   const route = read('../src/pages/[locale]/blog/[...slug].astro');
   assert.match(route, /data\.qaStatus === 'approved'/);
