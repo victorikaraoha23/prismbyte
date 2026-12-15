@@ -21,7 +21,12 @@ const articles = defineCollection({
 });
 
 const translations = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/translations' }),
+  loader: glob({
+    pattern: '**/*.{md,mdx}',
+    base: './src/content/translations',
+    // Translation frontmatter slugs are shared across locales; IDs must retain the locale path.
+    generateId: ({ entry }) => entry.replace(/\\.(md|mdx)$/i, ''),
+  }),
   schema: z.object({
     sourceArticleId: z.string().min(1),
     locale: z.enum(['es', 'pt-BR', 'fr', 'de', 'ja']),
