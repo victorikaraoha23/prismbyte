@@ -4,14 +4,18 @@ import { getPublishedArticles } from '../lib/content';
 import { site, categoryMeta } from '../data/site';
 import { locales } from '../i18n/locales';
 
-const staticRoutes = [
-  '/', '/about/', '/author/vikara/', '/affiliate-disclosure/', '/automation/',
-  '/blog/', '/contact/', '/privacy-policy/', '/terms/', '/ai-saas/', '/troubleshooting/',
-  ...locales.flatMap((locale) => [
-    `/${locale.toLowerCase()}/`, `/${locale.toLowerCase()}/blog/`,
-    `/${locale.toLowerCase()}/about/`, `/${locale.toLowerCase()}/contact/`,
-    ...Object.keys(categoryMeta).map((category) => `/${locale.toLowerCase()}/${category}/`),
-  ]),
+const englishOnlyRoutes = [
+  '/author/vikara/', '/affiliate-disclosure/', '/privacy-policy/', '/terms/',
+];
+const localizedPageGroups = [
+  { en: '/', localized: (locale: string) => `/${locale}/` },
+  { en: '/blog/', localized: (locale: string) => `/${locale}/blog/` },
+  { en: '/about/', localized: (locale: string) => `/${locale}/about/` },
+  { en: '/contact/', localized: (locale: string) => `/${locale}/contact/` },
+  ...Object.keys(categoryMeta).map((category) => ({
+    en: categoryMeta[category as keyof typeof categoryMeta].href,
+    localized: (locale: string) => `/${locale}/${category}/`,
+  })),
 ];
 
 const escapeXml = (value: string) => value
@@ -57,11 +61,27 @@ export const GET: APIRoute = async () => {
     return `  <url><loc>${escapeXml(canonical)}</loc><lastmod>${lastmod}</lastmod>${links}</url>`;
   });
 
-  const staticUrls = staticRoutes.map((path) =>
+  const localizedStaticUrls = localizedPageGroups.flatMap((group) => {
+    const alternates = [
+      { locale: 'en', path: group.en },
+      ...locales.map((locale) => ({ locale, path: group.localized(locale.toLowerCase()) })),
+    ];
+    return alternates.map(({ locale, path }) => {
+      const canonical = `${site.url}${path}`;
+      const links = [
+        ...alternates.map((alternate) =>
+          `<xhtml:link rel="alternate" hreflang="${escapeXml(alternate.locale)}" href="${escapeXml(`${site.url}${alternate.path}`)}" />`),
+        `<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${site.url}${group.en}`)}" />`,
+      ].join('');
+      return `  <url><loc>${escapeXml(canonical)}</loc>${links}</url>`;
+    });
+  });
+
+  const englishOnlyUrls = englishOnlyRoutes.map((path) =>
     `  <url><loc>${escapeXml(`${site.url}${path}`)}</loc></url>`);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...staticUrls, ...articleUrls, ...translatedUrls].join('\n')}
+${[...englishOnlyUrls, ...localizedStaticUrls, ...articleUrls, ...translatedUrls].join('\n')}
 </urlset>`;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
 };
