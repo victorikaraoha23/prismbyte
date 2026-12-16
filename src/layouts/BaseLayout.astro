@@ -79,6 +79,8 @@ const organizationJson = {
     </script>
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang.replace("-", "_")} />
+    {alternates.filter((alternate) => alternate.lang !== "en").map((alternate) => <meta property="og:locale:alternate" content={alternate.lang.replace("-", "_")} />)}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
