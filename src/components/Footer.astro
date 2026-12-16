@@ -15,8 +15,16 @@ const localizedNavItems = navItems.slice(1).map((item) => {
   const href = locale ? `/${locale.toLowerCase()}${item.href}` : item.href;
   return { href, label: copy[key] };
 });
+const legalSlugs = locale ? ({
+  es: { '/affiliate-disclosure/': 'divulgacion-de-afiliados', '/privacy-policy/': 'politica-de-privacidad', '/terms/': 'terminos-de-uso' },
+  'pt-BR': { '/affiliate-disclosure/': 'divulgacao-de-afiliados', '/privacy-policy/': 'politica-de-privacidade', '/terms/': 'termos-de-uso' },
+  fr: { '/affiliate-disclosure/': 'divulgation-des-liens-affilies', '/privacy-policy/': 'politique-de-confidentialite', '/terms/': 'conditions-d-utilisation' },
+  de: { '/affiliate-disclosure/': 'affiliate-hinweis', '/privacy-policy/': 'datenschutzerklaerung', '/terms/': 'nutzungsbedingungen' },
+  ja: { '/affiliate-disclosure/': 'アフィリエイト開示', '/privacy-policy/': 'プライバシーポリシー', '/terms/': '利用規約' },
+})[locale] : undefined;
 const localizedLegalLinks = legalLinks.map((item) => ({
   ...item,
+  href: locale ? `/${locale.toLowerCase()}/legal/${legalSlugs[item.href as keyof typeof legalSlugs]}/` : item.href,
   label: item.href === '/affiliate-disclosure/' ? copy.affiliate
     : item.href === '/privacy-policy/' ? copy.privacy : copy.terms,
 }));
