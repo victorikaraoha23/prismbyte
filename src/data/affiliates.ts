@@ -8,6 +8,13 @@ export interface AffiliateLink {
 
 export const affiliateLinks: AffiliateLink[] = [
   {
+    slug: 'leadpages',
+    name: 'Leadpages',
+    destinationUrl: 'https://try.leadpages.com/409sitr10rif',
+    approved: false,
+    active: false,
+  },
+  {
     slug: 'murf-ai',
     name: 'Murf AI',
     destinationUrl: 'https://murf.ai/?via=prismbyte',
