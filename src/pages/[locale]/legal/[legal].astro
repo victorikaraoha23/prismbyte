@@ -2,14 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { site } from '../../../data/site';
 import { locales, type Locale } from '../../../i18n/locales';
-
-const slugs: Record<Locale, Record<string, string>> = {
-  es: { privacy: 'politica-de-privacidad', terms: 'terminos-de-uso', affiliate: 'divulgacion-de-afiliados' },
-  'pt-BR': { privacy: 'politica-de-privacidade', terms: 'termos-de-uso', affiliate: 'divulgacao-de-afiliados' },
-  fr: { privacy: 'politique-de-confidentialite', terms: 'conditions-d-utilisation', affiliate: 'divulgation-des-liens-affilies' },
-  de: { privacy: 'datenschutzerklaerung', terms: 'nutzungsbedingungen', affiliate: 'affiliate-hinweis' },
-  ja: { privacy: 'プライバシーポリシー', terms: '利用規約', affiliate: 'アフィリエイト開示' },
-};
+import { legalSlugs } from '../../../data/legal-slugs';
 
 const copy: Record<Locale, Record<string, { title: string; description: string; sections: { heading: string; body: string[] }[] }>> = {
   es: {
@@ -175,7 +168,7 @@ const copy: Record<Locale, Record<string, { title: string; description: string; 
 };
 
 export function getStaticPaths() {
-  return locales.flatMap((locale) => Object.entries(slugs[locale]).map(([key, slug]) => ({
+  return locales.flatMap((locale) => Object.entries(legalSlugs[locale]).map(([key, slug]) => ({
     params: { locale: locale.toLowerCase(), legal: slug },
     props: { locale, key },
   })));
@@ -183,8 +176,8 @@ export function getStaticPaths() {
 
 const { locale, key } = Astro.props as { locale: Locale; key: string };
 const page = copy[locale][key];
-const canonical = `${site.url}/${locale.toLowerCase()}/legal/${slugs[locale][key]}/`;
-const affiliateHref = `/${locale.toLowerCase()}/legal/${slugs[locale].affiliate}/`;
+const canonical = `${site.url}/${locale.toLowerCase()}/legal/${legalSlugs[locale][key]}/`;
+const affiliateHref = `/${locale.toLowerCase()}/legal/${legalSlugs[locale].affiliate}/`;
 ---
 
 <BaseLayout title={page.title} description={page.description} canonical={canonical}>
