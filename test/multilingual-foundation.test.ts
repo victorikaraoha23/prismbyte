@@ -104,3 +104,17 @@ test('localized static sitemap entries have reciprocal hreflang and x-default li
   assert.match(sitemap, /hreflang="x-default"/);
   assert.match(sitemap, /englishOnlyRoutes/);
 });
+
+
+test('localized legal pages exist in all five locales and footer links point to them', () => {
+  const legalRoute = read('../src/pages/[locale]/legal/[legal].astro');
+  const footer = read('../src/components/Footer.astro');
+  const sitemap = read('../src/pages/sitemap.xml.ts');
+  for (const locale of ['es', 'pt-BR', 'fr', 'de', 'ja']) assert.match(legalRoute, new RegExp(locale.replace('-', '[-]')));
+  for (const slug of ['privacy', 'terms', 'affiliate']) assert.match(legalRoute, new RegExp(slug));
+  assert.match(footer, /\/legal\//);
+  assert.match(sitemap, /politique-de-confidentialite/);
+  assert.match(sitemap, /datenschutzerklaerung/);
+  assert.match(sitemap, /プライバシーポリシー/);
+  assert.match(sitemap, /divulgacion-de-afiliados/);
+});
