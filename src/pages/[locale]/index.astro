@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../data/site';
@@ -176,7 +175,14 @@ const alternates = [
     <section class="section" aria-labelledby="latest-heading">
       <div class="section-header"><div><p class="eyebrow">{text.latest}</p><h2 id="latest-heading">{text.latest}</h2></div><a href={`/${locale.toLowerCase()}/blog/`}>{text.browse}</a></div>
       {latest.length ? (
-        <div class="article-grid">{latest.map((entry) => <ArticleCard article={entry} />)}</div>
+        <div class="article-grid">{latest.map((entry) => (
+          <article class="article-card">
+            <span class="tag">{text.categoryCards[categorySlugs.indexOf(entry.data.category)]?.label ?? entry.data.category}</span>
+            <div class="meta"><time datetime={entry.data.publishDate.toISOString()}>{new Intl.DateTimeFormat(localeDetails[locale].htmlLang, { year: 'numeric', month: 'short', day: 'numeric' }).format(entry.data.publishDate)}</time></div>
+            <h3><a href={`/${locale.toLowerCase()}/blog/${entry.data.slug}/`}>{entry.data.title}</a></h3>
+            <p>{entry.data.description}</p>
+          </article>
+        ))}</div>
       ) : (
         <div class="empty-state"><h2>{text.emptyLatest}</h2><p>{text.emptyLatestText}</p></div>
       )}
