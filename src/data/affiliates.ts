@@ -11,8 +11,8 @@ export const affiliateLinks: AffiliateLink[] = [
     slug: 'leadpages',
     name: 'Leadpages',
     destinationUrl: 'https://try.leadpages.com/409sitr10rif',
-    approved: false,
-    active: false,
+    approved: true,
+    active: true,
   },
   {
     slug: 'murf-ai',
