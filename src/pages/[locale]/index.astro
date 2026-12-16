@@ -1,24 +1,119 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../data/site';
-import { getLocale, localeDetails, locales } from '../../i18n/locales';
+import { getLocale, localeDetails, locales, type Locale } from '../../i18n/locales';
 
-export function getStaticPaths() { return locales.map((locale) => ({ params: { locale: locale.toLowerCase() } })); }
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale: locale.toLowerCase() } }));
+}
 
-const localeParam = Astro.params.locale ?? '';
-const locale = getLocale(localeParam)!;
-
-const copy = {
-  es: { eyebrow: 'Educación independiente sobre software', title: 'Decisiones claras. Software más inteligente. Mejores negocios.', description: 'Prismbyte ayuda a fundadores independientes y pequeñas empresas a descubrir herramientas de IA, SaaS y automatización con consejos prácticos y sin ruido.', blog: 'Leer el blog', latest: 'Artículos traducidos', browse: 'Ver todos los artículos', focus: 'Lo que cubrimos' },
-  'pt-BR': { eyebrow: 'Educação independente sobre software', title: 'Escolhas claras. Software mais inteligente. Negócios melhores.', description: 'A Prismbyte ajuda empreendedores independentes e pequenas empresas a encontrar soluções práticas de IA, SaaS e automação, sem excesso de informação.', blog: 'Ler o blog', latest: 'Artigos traduzidos', browse: 'Ver todos os artigos', focus: 'O que abordamos' },
-  fr: { eyebrow: 'Éducation logicielle indépendante', title: 'Des choix clairs. Des logiciels plus intelligents. De meilleures entreprises.', description: 'Prismbyte aide les entrepreneurs indépendants et les petites entreprises à découvrir des solutions pratiques d’IA, de SaaS et d’automatisation.', blog: 'Lire le blog', latest: 'Articles traduits', browse: 'Voir tous les articles', focus: 'Nos sujets' },
-  de: { eyebrow: 'Unabhängige Softwarebildung', title: 'Klare Entscheidungen. Intelligentere Software. Besseres Geschäft.', description: 'Prismbyte unterstützt Gründer und kleine Unternehmen dabei, praktische KI-, SaaS- und Automatisierungslösungen zu finden.', blog: 'Blog lesen', latest: 'Übersetzte Artikel', browse: 'Alle Artikel ansehen', focus: 'Unsere Themen' },
-  ja: { eyebrow: '独立系ソフトウェア情報', title: '明確な選択。よりスマートなソフトウェア。より良いビジネス。', description: 'Prismbyteは、個人事業主や小規模企業がAI、SaaS、自動化を実務に役立てるための情報を提供します。', blog: 'ブログを読む', latest: '翻訳記事', browse: 'すべての記事を見る', focus: '主なテーマ' },
+const locale = getLocale(Astro.params.locale ?? '')!;
+const copy: Record<Locale, {
+  eyebrow: string; title: string; description: string; blog: string; about: string;
+  focus: string; focusItems: [string, string, string]; featured: string; newest: string;
+  editorial: string; editorialTitle: string; editorialText: string; categories: string;
+  latest: string; browse: string; emptyFeatured: string; emptyFeaturedText: string;
+  emptyLatest: string; emptyLatestText: string;
+  categoryCards: { label: string; description: string }[];
+}> = {
+  es: {
+    eyebrow: 'Educación independiente sobre software', title: 'Decisiones claras. Software más inteligente. Mejores negocios.',
+    description: 'Prismbyte ayuda a fundadores independientes y pequeñas empresas a descubrir herramientas de IA, SaaS y automatización con consejos prácticos y sin ruido.',
+    blog: 'Leer el blog', about: 'Conoce Prismbyte', focus: 'Lo que cubrimos',
+    focusItems: ['Herramientas de IA y SaaS para equipos pequeños.', 'Guías de automatización para tareas y operaciones repetitivas.', 'Soluciones técnicas y consejos de implementación de software.'],
+    featured: 'Destacado', newest: 'La información más reciente', editorial: 'Enfoque editorial',
+    editorialTitle: 'Decisiones prácticas para equipos pequeños.',
+    editorialText: 'Ayudamos a comparar software, simplificar flujos de trabajo y tomar mejores decisiones operativas sin perseguir cada herramienta nueva.',
+    categories: 'Explorar por tema', latest: 'Últimos artículos', browse: 'Ver todos los artículos',
+    emptyFeatured: 'Todavía no hay artículos publicados', emptyFeaturedText: 'Estamos preparando guías prácticas sobre IA, SaaS y automatización.',
+    emptyLatest: 'Próximamente habrá nuevos artículos', emptyLatestText: 'Estamos preparando la primera selección de artículos para esta publicación.',
+    categoryCards: [
+      { label: 'IA y SaaS', description: 'Descubrimiento de productos, flujos de trabajo prácticos y decisiones reales sobre IA y SaaS para pequeñas empresas.' },
+      { label: 'Automatización', description: 'Guías de automatización, procesos empresariales y sistemas ligeros que ahorran tiempo sin añadir complejidad.' },
+      { label: 'Solución de problemas', description: 'Soluciones técnicas, pasos de depuración y orientación para resolver problemas de software.' },
+    ],
+  },
+  'pt-BR': {
+    eyebrow: 'Educação independente sobre software', title: 'Escolhas claras. Software mais inteligente. Negócios melhores.',
+    description: 'A Prismbyte ajuda empreendedores independentes e pequenas empresas a encontrar soluções práticas de IA, SaaS e automação, sem excesso de informação.',
+    blog: 'Ler o blog', about: 'Conheça a Prismbyte', focus: 'O que abordamos',
+    focusItems: ['Ferramentas de IA e SaaS para equipes enxutas.', 'Guias de automação para tarefas e operações repetitivas.', 'Soluções técnicas e orientações de implementação de software.'],
+    featured: 'Em destaque', newest: 'Conteúdo mais recente', editorial: 'Foco editorial',
+    editorialTitle: 'Decisões práticas para equipes pequenas.',
+    editorialText: 'Ajudamos leitores a comparar softwares, simplificar fluxos de trabalho e tomar decisões operacionais melhores sem correr atrás de toda ferramenta nova.',
+    categories: 'Explore por tema', latest: 'Artigos mais recentes', browse: 'Ver todos os artigos',
+    emptyFeatured: 'Ainda não há artigos publicados', emptyFeaturedText: 'Estamos preparando guias práticos sobre IA, SaaS e automação.',
+    emptyLatest: 'Novos artigos em breve', emptyLatestText: 'Estamos preparando a primeira seleção de artigos desta publicação.',
+    categoryCards: [
+      { label: 'IA e SaaS', description: 'Descoberta de produtos, fluxos de trabalho práticos e decisões reais sobre IA e SaaS para pequenas empresas.' },
+      { label: 'Automação', description: 'Guias de automação, processos de negócio e sistemas leves que economizam tempo sem adicionar complexidade.' },
+      { label: 'Solução de problemas', description: 'Correções técnicas, etapas de depuração e orientações para resolver problemas de software.' },
+    ],
+  },
+  fr: {
+    eyebrow: 'Éducation logicielle indépendante', title: 'Des choix clairs. Des logiciels plus intelligents. De meilleures entreprises.',
+    description: 'Prismbyte aide les entrepreneurs indépendants et les petites entreprises à découvrir des solutions pratiques d’IA, de SaaS et d’automatisation.',
+    blog: 'Lire le blog', about: 'Découvrir Prismbyte', focus: 'Nos sujets',
+    focusItems: ['Outils d’IA et logiciels SaaS pour les petites équipes.', 'Guides d’automatisation des tâches et opérations répétitives.', 'Solutions techniques et conseils de mise en œuvre logicielle.'],
+    featured: 'À la une', newest: 'La nouveauté', editorial: 'Ligne éditoriale',
+    editorialTitle: 'Des décisions concrètes pour les petites équipes.',
+    editorialText: 'Nous aidons à comparer les logiciels, simplifier les processus et prendre de meilleures décisions opérationnelles sans courir après chaque nouvel outil.',
+    categories: 'Explorer par thème', latest: 'Derniers articles', browse: 'Voir tous les articles',
+    emptyFeatured: 'Aucun article publié pour le moment', emptyFeaturedText: 'Nous préparons des guides pratiques sur l’IA, le SaaS et l’automatisation.',
+    emptyLatest: 'De nouveaux articles bientôt', emptyLatestText: 'Nous préparons la première sélection d’articles de cette publication.',
+    categoryCards: [
+      { label: 'IA et SaaS', description: 'Découverte de produits, méthodes concrètes et choix réels en matière d’IA et de SaaS pour les petites entreprises.' },
+      { label: 'Automatisation', description: 'Guides d’automatisation, processus métier et systèmes légers qui font gagner du temps sans complexité inutile.' },
+      { label: 'Dépannage', description: 'Correctifs techniques, étapes de diagnostic et conseils de mise en œuvre pour résoudre les problèmes logiciels.' },
+    ],
+  },
+  de: {
+    eyebrow: 'Unabhängige Softwarebildung', title: 'Klare Entscheidungen. Intelligentere Software. Besseres Geschäft.',
+    description: 'Prismbyte unterstützt Gründer und kleine Unternehmen dabei, praktische KI-, SaaS- und Automatisierungslösungen zu finden.',
+    blog: 'Blog lesen', about: 'Prismbyte kennenlernen', focus: 'Unsere Themen',
+    focusItems: ['KI- und SaaS-Tools für kleine Teams.', 'Automatisierungsleitfäden für wiederkehrende Aufgaben und Abläufe.', 'Technische Lösungen und Umsetzungshinweise für Software.'],
+    featured: 'Im Fokus', newest: 'Neuester Beitrag', editorial: 'Redaktioneller Schwerpunkt',
+    editorialTitle: 'Praktische Entscheidungen für kleine Teams.',
+    editorialText: 'Wir helfen beim Softwarevergleich, bei einfacheren Abläufen und bei besseren betrieblichen Entscheidungen – ohne jedem neuen Tool hinterherzulaufen.',
+    categories: 'Nach Thema entdecken', latest: 'Neueste Artikel', browse: 'Alle Artikel ansehen',
+    emptyFeatured: 'Noch keine Artikel veröffentlicht', emptyFeaturedText: 'Wir bereiten praktische Leitfäden zu KI, SaaS und Automatisierung vor.',
+    emptyLatest: 'Weitere Artikel folgen', emptyLatestText: 'Wir stellen die erste Artikelauswahl für diese Veröffentlichung zusammen.',
+    categoryCards: [
+      { label: 'KI & SaaS', description: 'Produktentdeckung, praktische Workflows und fundierte KI- und SaaS-Entscheidungen für kleine Unternehmen.' },
+      { label: 'Automatisierung', description: 'Automatisierungsleitfäden, Geschäftsprozesse und schlanke Systeme, die Zeit sparen, ohne Abläufe zu verkomplizieren.' },
+      { label: 'Fehlerbehebung', description: 'Technische Lösungen, Debugging-Schritte und Umsetzungshilfen für Softwareprobleme.' },
+    ],
+  },
+  ja: {
+    eyebrow: '独立系ソフトウェア情報', title: '明確な選択。よりスマートなソフトウェア。より良いビジネス。',
+    description: 'Prismbyteは、個人事業主や小規模企業がAI、SaaS、自動化を実務に役立てるための情報を提供します。',
+    blog: 'ブログを読む', about: 'Prismbyteについて', focus: '主なテーマ',
+    focusItems: ['小規模チーム向けのAI・SaaSツール。', '反復作業や業務を効率化する自動化ガイド。', 'ソフトウェアの技術的な解決策と導入手順。'],
+    featured: '注目記事', newest: '最新の情報', editorial: '編集方針',
+    editorialTitle: '小規模チームのための実践的な判断。',
+    editorialText: '新しいツールを追い続けるのではなく、ソフトウェアの比較、業務フローの簡素化、より良い運用判断を支援します。',
+    categories: 'テーマから探す', latest: '最新記事', browse: 'すべての記事を見る',
+    emptyFeatured: '公開済みの記事はまだありません', emptyFeaturedText: 'AI、SaaS、自動化に関する実践ガイドを準備しています。',
+    emptyLatest: '新しい記事を準備中です', emptyLatestText: 'このサイトで公開する最初の記事を準備しています。',
+    categoryCards: [
+      { label: 'AI・SaaS', description: '小規模ビジネス向けの製品紹介、実践的な活用方法、AI・SaaSの選定情報。' },
+      { label: '自動化', description: '業務を複雑にせず時間を節約する、自動化ガイド、業務プロセス、軽量な仕組み。' },
+      { label: 'トラブルシューティング', description: 'ソフトウェアの問題を解決する技術的な修正、デバッグ手順、導入ガイド。' },
+    ],
+  },
 };
+
 const text = copy[locale];
-const translations = await getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved' && data.locale.toLowerCase() === locale.toLowerCase());
-const recent = translations.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()).slice(0, 3);
+const translations = await getCollection('translations', ({ data }) =>
+  !data.draft && data.qaStatus === 'approved' && data.locale.toLowerCase() === locale.toLowerCase()
+);
+const recent = translations.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const featured = recent[0];
+const latest = recent.slice(0, 3);
+const categorySlugs = ['ai-saas', 'automation', 'troubleshooting'];
 const alternates = [
   { lang: 'en', href: site.url },
   ...locales.map((item) => ({ lang: item.toLowerCase(), href: `${site.url}/${item.toLowerCase()}/` })),
@@ -31,13 +126,61 @@ const alternates = [
         <p class="hero__eyebrow">{text.eyebrow}</p>
         <h1 id="hero-title">{text.title}</h1>
         <p class="lead">{text.description}</p>
-        <div class="hero-actions"><a class="button button--primary" href={`/${locale.toLowerCase()}/blog/`}>{text.blog}</a></div>
+        <div class="hero-actions">
+          <a class="button button--primary" href={`/${locale.toLowerCase()}/blog/`}>{text.blog}</a>
+          <a class="button button--secondary" href={`/${locale.toLowerCase()}/about/`}>{text.about}</a>
+        </div>
       </div>
-      <aside class="hero-panel"><h2>{text.focus}</h2><ul><li>AI and SaaS tools</li><li>Business automation</li><li>Software troubleshooting</li></ul></aside>
+      <aside class="hero-panel" aria-label={text.focus}>
+        <h2>{text.focus}</h2>
+        <ul>{text.focusItems.map((item) => <li>{item}</li>)}</ul>
+      </aside>
     </section>
-    <section class="section">
-      <div class="section-header"><h2>{text.latest}</h2><a href={`/${locale.toLowerCase()}/blog/`}>{text.browse}</a></div>
-      {recent.length ? <div class="article-grid">{recent.map((entry) => <article class="featured-story"><h3><a href={`/${locale.toLowerCase()}/blog/${entry.data.slug}/`}>{entry.data.title}</a></h3><p>{entry.data.description}</p></article>)}</div> : <div class="empty-state"><p>{text.description}</p></div>}
+
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="section-header">
+        <div><p class="eyebrow">{text.featured}</p><h2 id="featured-heading">{text.newest}</h2></div>
+        <a href={`/${locale.toLowerCase()}/blog/`}>{text.browse}</a>
+      </div>
+      {featured ? (
+        <div class="featured-grid">
+          <article class="featured-story">
+            <div class="meta"><span class="tag">{text.categoryCards[categorySlugs.indexOf(featured.data.category)]?.label ?? featured.data.category}</span>
+              <time datetime={featured.data.publishDate.toISOString()}>{new Intl.DateTimeFormat(localeDetails[locale].htmlLang, { month: 'short', day: 'numeric', year: 'numeric' }).format(featured.data.publishDate)}</time>
+            </div>
+            <h3><a href={`/${locale.toLowerCase()}/blog/${featured.data.slug}/`}>{featured.data.title}</a></h3>
+            <p>{featured.data.description}</p>
+          </article>
+          <article class="featured-story">
+            <p class="eyebrow">{text.editorial}</p><h3>{text.editorialTitle}</h3><p>{text.editorialText}</p>
+          </article>
+        </div>
+      ) : (
+        <div class="empty-state"><h2>{text.emptyFeatured}</h2><p>{text.emptyFeaturedText}</p></div>
+      )}
     </section>
+
+    <section class="section" aria-labelledby="categories-heading">
+      <div class="section-header"><div><p class="eyebrow">{text.categories}</p><h2 id="categories-heading">{text.focus}</h2></div></div>
+      <div class="category-grid">
+        {text.categoryCards.map((category, index) => (
+          <article class="category-card">
+            <span class="tag">{category.label}</span>
+            <h3><a href={`/${locale.toLowerCase()}/${categorySlugs[index]}/`}>{category.label}</a></h3>
+            <p>{category.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="latest-heading">
+      <div class="section-header"><div><p class="eyebrow">{text.latest}</p><h2 id="latest-heading">{text.latest}</h2></div><a href={`/${locale.toLowerCase()}/blog/`}>{text.browse}</a></div>
+      {latest.length ? (
+        <div class="article-grid">{latest.map((entry) => <ArticleCard article={entry} />)}</div>
+      ) : (
+        <div class="empty-state"><h2>{text.emptyLatest}</h2><p>{text.emptyLatestText}</p></div>
+      )}
+    </section>
+    <NewsletterSignup locale={locale} />
   </div>
 </BaseLayout>
