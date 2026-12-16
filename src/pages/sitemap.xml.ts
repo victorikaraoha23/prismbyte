@@ -4,9 +4,7 @@ import { getPublishedArticles } from '../lib/content';
 import { site, categoryMeta } from '../data/site';
 import { locales } from '../i18n/locales';
 
-const englishOnlyRoutes = [
-  '/author/vikara/', '/affiliate-disclosure/', '/privacy-policy/', '/terms/',
-];
+const englishOnlyRoutes = ['/author/vikara/'];
 const localizedPageGroups = [
   { en: '/', localized: (locale: string) => `/${locale}/` },
   { en: '/blog/', localized: (locale: string) => `/${locale}/blog/` },
@@ -16,6 +14,9 @@ const localizedPageGroups = [
     en: categoryMeta[category as keyof typeof categoryMeta].href,
     localized: (locale: string) => `/${locale}/${category}/`,
   })),
+  { en: '/affiliate-disclosure/', localized: (locale: string) => `/${locale}/legal/${({ es: 'divulgacion-de-afiliados', 'pt-br': 'divulgacao-de-afiliados', fr: 'divulgation-des-liens-affilies', de: 'affiliate-hinweis', ja: 'アフィリエイト開示' } as Record<string, string>)[locale]}/` },
+  { en: '/privacy-policy/', localized: (locale: string) => `/${locale}/legal/${({ es: 'politica-de-privacidad', 'pt-br': 'politica-de-privacidade', fr: 'politique-de-confidentialite', de: 'datenschutzerklaerung', ja: 'プライバシーポリシー' } as Record<string, string>)[locale]}/` },
+  { en: '/terms/', localized: (locale: string) => `/${locale}/legal/${({ es: 'terminos-de-uso', 'pt-br': 'termos-de-uso', fr: 'conditions-d-utilisation', de: 'nutzungsbedingungen', ja: '利用規約' } as Record<string, string>)[locale]}/` },
 ];
 
 const escapeXml = (value: string) => value
