@@ -86,10 +86,10 @@ test('localized homepages mirror the English homepage sections and use translate
   const english = read('../src/pages/index.astro');
   const newsletter = read('../src/components/NewsletterSignup.astro');
   for (const section of ['hero-panel', 'featured-grid', 'category-grid', 'article-grid', 'NewsletterSignup']) {
-    assert.match(home, new RegExp(section.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
-    assert.match(english, new RegExp(section.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+    assert.ok(home.includes(section), `localized homepage is missing ${section}`);
+    assert.ok(english.includes(section), `English homepage is missing ${section}`);
   }
-  assert.match(home, /<ArticleCard/ === false ? /entry\.data\.slug/ : /entry\.data\.slug/);
+  assert.match(home, /entry\.data\.slug/);
   assert.match(home, /categoryCards/);
   assert.match(home, /locale\.toLowerCase\(\).*blog/);
   for (const locale of ['es', 'pt-BR', 'fr', 'de', 'ja']) assert.match(newsletter, new RegExp(locale.replace('-', '[-]')));
