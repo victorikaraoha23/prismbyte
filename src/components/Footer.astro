@@ -25,11 +25,11 @@ const localizedLegalLinks = legalLinks.map((item) => ({
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a class="brand" href={locale ? `/${locale.toLowerCase()}/` : "/"} aria-label="Prismbyte home">
+      <a class="brand" href={locale ? `/${locale.toLowerCase()}/` : "/"} aria-label={`${copy.home} — Prismbyte`}>
         <img class="brand-logo brand-logo--desktop" id="logo-desktop-footer" src="/prismbyte-logo.svg" alt="" width="320" height="80" />
         <img class="brand-logo brand-logo--mobile" id="logo-mobile-footer" src="/prismbyte-logo.svg" alt="" width="320" height="80" />
       </a>
-      <p>{site.description}</p>
+      <p>{copy.tagline}</p>
     </div>
 
     <script is:inline>
