@@ -1,126 +1,103 @@
-<section class="newsletter" aria-label="Newsletter signup">
+---
+import type { Locale } from '../i18n/locales';
+
+const { locale } = Astro.props as { locale?: Locale };
+const copy: Record<Locale, { eyebrow: string; title: string; description: string; placeholder: string; join: string; subscribing: string; invalid: string; success: string; duplicate: string; error: string; offline: string }> = {
+  es: { eyebrow: 'Boletín', title: 'Ideas útiles para quienes hacen que las cosas sucedan.', description: 'Recibe consejos prácticos de IA, descubre software útil, aprende técnicas de automatización y encuentra mejores formas de trabajar.', placeholder: 'tu@correo.com', join: 'Suscribirme', subscribing: 'Suscribiendo…', invalid: 'Introduce una dirección de correo válida.', success: 'Ya estás suscrito.', duplicate: '¡Ya estás suscrito! Gracias por formar parte de Prismbyte.', error: 'Algo salió mal. Inténtalo de nuevo más tarde.', offline: 'No se pudo conectar. Comprueba tu conexión e inténtalo de nuevo.' },
+  'pt-BR': { eyebrow: 'Newsletter', title: 'Ideias mais úteis para quem faz acontecer.', description: 'Receba dicas práticas de IA, descubra softwares úteis, aprenda técnicas de automação e encontre maneiras melhores de trabalhar.', placeholder: 'voce@exemplo.com', join: 'Inscrever-se', subscribing: 'Inscrevendo…', invalid: 'Digite um endereço de e-mail válido.', success: 'Sua inscrição foi realizada.', duplicate: 'Você já está inscrito! Obrigado por fazer parte da Prismbyte.', error: 'Algo deu errado. Tente novamente mais tarde.', offline: 'Não foi possível conectar. Verifique sua conexão e tente novamente.' },
+  fr: { eyebrow: 'Newsletter', title: 'Des idées concrètes pour celles et ceux qui font avancer les choses.', description: 'Recevez des conseils pratiques sur l’IA, découvrez des logiciels utiles, apprenez des techniques d’automatisation et travaillez plus efficacement.', placeholder: 'vous@exemple.fr', join: 'S’inscrire', subscribing: 'Inscription…', invalid: 'Veuillez saisir une adresse e-mail valide.', success: 'Votre inscription est confirmée.', duplicate: 'Vous êtes déjà inscrit. Merci de faire partie de Prismbyte.', error: 'Une erreur est survenue. Réessayez plus tard.', offline: 'Connexion impossible. Vérifiez votre connexion et réessayez.' },
+  de: { eyebrow: 'Newsletter', title: 'Nützliche Impulse für Menschen, die Dinge voranbringen.', description: 'Erhalten Sie praktische KI-Tipps, entdecken Sie hilfreiche Software, lernen Sie Automatisierungstechniken kennen und arbeiten Sie effizienter.', placeholder: 'sie@beispiel.de', join: 'Abonnieren', subscribing: 'Wird abonniert…', invalid: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', success: 'Sie haben den Newsletter abonniert.', duplicate: 'Sie sind bereits angemeldet. Danke, dass Sie Teil von Prismbyte sind.', error: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.', offline: 'Verbindung nicht möglich. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.' },
+  ja: { eyebrow: 'ニュースレター', title: '日々の業務に役立つ実践的な情報をお届けします。', description: 'AIの実用的なヒント、有用なソフトウェア、自動化の手法、仕事をより効率的に進める方法をお届けします。', placeholder: 'you@example.com', join: '登録する', subscribing: '登録中…', invalid: '有効なメールアドレスを入力してください。', success: '登録が完了しました。', duplicate: 'すでに登録されています。Prismbyteをご利用いただきありがとうございます。', error: 'エラーが発生しました。時間をおいて再度お試しください。', offline: '接続できません。通信環境を確認して再度お試しください。' },
+};
+const text = locale ? copy[locale] : {
+  eyebrow: 'Newsletter', title: 'Sharper insight for busy operators.',
+  description: 'Get practical AI tips, discover useful software, learn automation techniques and find smarter ways to get work done.',
+  placeholder: 'you@example.com', join: 'Join the list', subscribing: 'Subscribing...',
+  invalid: 'Please enter a valid email address.', success: 'You are now subscribed.',
+  duplicate: "You're already subscribed! Thanks for being part of Prismbyte.",
+  error: 'Something went wrong. Please try again later.',
+  offline: 'Unable to connect. Please check your connection and try again.',
+};
+---
+
+<section class="newsletter" aria-label={text.eyebrow}>
   <div>
-    <p class="eyebrow">Newsletter</p>
-    <h2>Sharper insight for busy operators.</h2>
-    <p>
-      Get practical AI tips, discover useful software, learn automation techniques and find smarter ways to get work done.
-    </p>
+    <p class="eyebrow">{text.eyebrow}</p>
+    <h2>{text.title}</h2>
+    <p>{text.description}</p>
   </div>
 
   <div>
-    <form class="newsletter-form" aria-label="Newsletter sign-up form">
+    <form class="newsletter-form" aria-label={text.eyebrow}>
       <label>
         <span class="sr-only">Email address</span>
-        <input
-          type="email"
-          name="email"
-          id="newsletter-email"
-          placeholder="you@example.com"
-          required
-        />
+        <input type="email" name="email" id="newsletter-email" placeholder={text.placeholder} required />
       </label>
-      <button type="submit" id="newsletter-button" class="button button--primary">Join the list</button>
+      <button type="submit" id="newsletter-button" class="button button--primary">{text.join}</button>
     </form>
-
     <p id="newsletter-message" class="newsletter-message" role="status"></p>
   </div>
 </section>
 
-<script>
-  (function () {
-    const form = document.querySelector('.newsletter-form') as HTMLFormElement | null;
-    const input = document.getElementById('newsletter-email') as HTMLInputElement | null;
-    const button = document.getElementById('newsletter-button') as HTMLButtonElement | null;
-    const message = document.getElementById('newsletter-message') as HTMLElement | null;
-
+<script define:vars={{ messages: text }}>
+  (() => {
+    const form = document.querySelector('.newsletter-form');
+    const input = document.getElementById('newsletter-email');
+    const button = document.getElementById('newsletter-button');
+    const message = document.getElementById('newsletter-message');
     if (!form || !input || !button || !message) return;
-
     let submitting = false;
-
     const STORAGE_KEY = 'prismbyte-newsletter-dismissed';
     const SUBSCRIBED_KEY = 'prismbyte-newsletter-subscribed';
-
-    function setMessage(text: string, type: string): void {
-      message!.textContent = text;
-      message!.className = 'newsletter-message ' + type;
-      message!.setAttribute('aria-live', 'polite');
+    function setMessage(value, type) {
+      message.textContent = value;
+      message.className = 'newsletter-message ' + type;
+      message.setAttribute('aria-live', 'polite');
     }
-
-    function clearMessage(): void {
-      message!.textContent = '';
-      message!.className = 'newsletter-message';
-      message!.removeAttribute('aria-live');
-    }
-
-    function setLoading(loading: boolean): void {
+    function setLoading(loading) {
       submitting = loading;
-      button!.disabled = loading;
-      input!.disabled = loading;
-      button!.textContent = loading ? 'Subscribing...' : 'Join the list';
+      button.disabled = loading;
+      input.disabled = loading;
+      button.textContent = loading ? messages.subscribing : messages.join;
     }
-
-    form.addEventListener('submit', async (event: Event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
-
       if (submitting) return;
-
-      clearMessage();
-
-      const email = input!.value.trim();
-
+      message.textContent = '';
+      const email = input.value.trim();
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setMessage('Please enter a valid email address.', 'error');
-        input!.focus();
+        setMessage(messages.invalid, 'error');
+        input.focus();
         return;
       }
-
       setLoading(true);
-
       try {
         const response = await fetch('/api/newsletter', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email }),
         });
-
         const data = await response.json().catch(() => ({}));
-
         if (response.ok) {
-          setMessage(data.message || 'You are now subscribed.', 'success');
+          setMessage(data.message || messages.success, 'success');
           form.reset();
-
           try {
             localStorage.setItem(SUBSCRIBED_KEY, '1');
             localStorage.setItem(STORAGE_KEY, Date.now() + '|subscribed');
-          } catch {
-            // fail silently
-          }
-
-          const dl = window as { dataLayer?: Array<Record<string, unknown>> };
-          dl.dataLayer = dl.dataLayer || [];
-
-          dl.dataLayer.push({
-            event: 'newsletter_signup',
-            page_location: window.location.href,
-            page_title: document.title,
-            page_path: window.location.pathname
-          });
+          } catch {}
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'newsletter_signup', page_location: window.location.href, page_title: document.title, page_path: window.location.pathname });
         } else if (response.status === 409) {
-          setMessage("You're already subscribed! Thanks for being part of Prismbyte.", 'success');
-
+          setMessage(messages.duplicate, 'success');
           try {
             localStorage.setItem(SUBSCRIBED_KEY, '1');
             localStorage.setItem(STORAGE_KEY, Date.now() + '|subscribed');
-          } catch {
-            // fail silently
-          }
+          } catch {}
         } else {
-          setMessage(data.error || 'Something went wrong. Please try again later.', 'error');
+          setMessage(data.error || messages.error, 'error');
         }
       } catch {
-        setMessage('Unable to connect. Please check your connection and try again.', 'error');
+        setMessage(messages.offline, 'error');
       } finally {
         setLoading(false);
       }
