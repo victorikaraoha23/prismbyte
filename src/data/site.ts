@@ -3,7 +3,7 @@ export const site = {
   title: 'Prismbyte',
   description: 'Clear choices. Smarter software. Better business.',
   url: 'https://prismbyte.site',
-  tagline: 'Clear choices. Smarter software. Better business.',
+  tagline: 'Practical AI. Reliable automation. Better operations.',
   email: 'hello@prismbyte.site',
 };
 
