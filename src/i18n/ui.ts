@@ -25,7 +25,7 @@ export const uiCopy: Record<Locale, {
     troubleshooting: 'Solución de problemas', about: 'Acerca de', contact: 'Contacto', editorial: 'Normas editoriales',
     explore: 'Explorar', legal: 'Legal', affiliate: 'Divulgación de afiliados',
     privacy: 'Política de privacidad', terms: 'Términos', language: 'Idioma',
-    theme: 'Cambiar tema', menu: 'Abrir menú de navegación', skip: 'Saltar al contenido principal', tagline: 'Decisiones claras. Software más inteligente. Mejores negocios.',
+    theme: 'Cambiar tema', menu: 'Abrir menú de navegación', skip: 'Saltar al contenido principal', tagline: 'IA práctica. Automatización fiable. Mejores operaciones.',
   },
   'pt-BR': {
     home: 'Início', blog: 'Blog', aiSaas: 'IA e SaaS', automation: 'Automação',
@@ -39,7 +39,7 @@ export const uiCopy: Record<Locale, {
     troubleshooting: 'Dépannage', about: 'À propos', contact: 'Contact', editorial: 'Normes éditoriales',
     explore: 'Explorer', legal: 'Mentions légales', affiliate: 'Divulgation des liens affiliés',
     privacy: 'Politique de confidentialité', terms: 'Conditions', language: 'Langue',
-    theme: 'Changer de thème', menu: 'Ouvrir le menu de navigation', skip: 'Passer au contenu principal', tagline: 'Des choix clairs. Des logiciels plus intelligents. De meilleures entreprises.',
+    theme: 'Changer de thème', menu: 'Ouvrir le menu de navigation', skip: 'Passer au contenu principal', tagline: 'IA pratique. Automatisation fiable. Meilleures opérations.',
   },
   de: {
     home: 'Startseite', blog: 'Blog', aiSaas: 'KI & SaaS', automation: 'Automatisierung',
@@ -63,6 +63,6 @@ export function getUiCopy(locale?: Locale) {
     troubleshooting: 'Troubleshooting', about: 'About', contact: 'Contact', editorial: 'Editorial standards',
     explore: 'Explore', legal: 'Legal', affiliate: 'Affiliate disclosure',
     privacy: 'Privacy policy', terms: 'Terms', language: 'Language',
-    theme: 'Switch theme', menu: 'Toggle navigation menu', skip: 'Skip to main content', tagline: 'Clear choices. Smarter software. Better business.',
+    theme: 'Switch theme', menu: 'Toggle navigation menu', skip: 'Skip to main content', tagline: 'Practical AI. Reliable automation. Better operations.',
   };
 }
