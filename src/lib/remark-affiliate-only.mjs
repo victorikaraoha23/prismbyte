@@ -1,24 +1,28 @@
-const APPROVED_AFFILIATE_SLUGS = new Set(['leadpages', 'nordvpn']);
+import { affiliateLinks } from '../data/affiliates.ts';
+
+const APPROVED_AFFILIATE_SLUGS = new Set(
+  affiliateLinks.filter((link) => link.approved && link.active).map((link) => link.slug),
+);
 
 function isApprovedAffiliateAnchor(attributes) {
-  const href = (attributes.match(/\\bhref\\s*=\\s*["']([^"']+)["']/i) || [])[1] || '';
-  const slug = href.match(/^\\/go\\/([a-z0-9-]+)\\/?$/i)?.[1];
-  const flagged = /\\bdata-affiliate-link\\s*=\\s*["']true["']/i.test(attributes);
+  const href = (attributes.match(/\bhref\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
+  const slug = href.match(/^\/go\/([a-z0-9-]+)\/?$/i)?.[1];
+  const flagged = /\bdata-affiliate-link\s*=\s*["']true["']/i.test(attributes);
   return Boolean(slug && flagged && APPROVED_AFFILIATE_SLUGS.has(slug));
 }
 
 function sanitizeRawHtml(value) {
-  return value.replace(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi, (full, attributes, inner) =>
+  return value.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (full, attributes, inner) =>
     isApprovedAffiliateAnchor(attributes) ? full : inner,
   );
 }
 
 function stripBareUrls(value) {
   return value
-    .replace(/https?:\\/\\/[^\\s<>()]+/gi, '')
-    .replace(/\\bwww\\.[^\\s<>()]+/gi, '')
-    .replace(/[ \\t]{2,}/g, ' ')
-    .replace(/\\s+([,.;:!?])/g, '$1');
+    .replace(/https?:\/\/[^\s<>()]+/gi, '')
+    .replace(/\bwww\.[^\s<>()]+/gi, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\s+([,.;:!?])/g, '$1');
 }
 
 export default function remarkAffiliateOnly() {
@@ -44,7 +48,6 @@ export default function remarkAffiliateOnly() {
         // Raw HTML anchors are retained only for approved tracked affiliate redirects.
         if (node.type === 'html' && typeof node.value === 'string') {
           node.value = sanitizeRawHtml(node.value);
-          node.value = stripBareUrls(node.value);
           index += 1;
           continue;
         }
@@ -62,4 +65,4 @@ export default function remarkAffiliateOnly() {
 
     walk(tree);
   };
-}
+};
