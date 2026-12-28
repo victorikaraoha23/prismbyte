@@ -4,7 +4,7 @@ import { getPublishedArticles } from '../lib/content';
 import { site, categoryMeta } from '../data/site';
 import { locales } from '../i18n/locales';
 
-const englishOnlyRoutes = ['/author/vikara/'];
+const englishOnlyRoutes = ['/author/vikara/', '/editorial-policy/'];
 const localizedPageGroups = [
   { en: '/', localized: (locale: string) => `/${locale}/` },
   { en: '/blog/', localized: (locale: string) => `/${locale}/blog/` },
