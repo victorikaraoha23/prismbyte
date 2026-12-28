@@ -1,0 +1,169 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AffiliateDisclosure from '../../../components/AffiliateDisclosure.astro';
+import { categoryMeta, site } from '../../../data/site';
+import { formatDate } from '../../../lib/content';
+import { getLocale, localeDetails, locales } from '../../../i18n/locales';
+
+export async function getStaticPaths() {
+  const translations = await getCollection(
+    'translations',
+    ({ data }) => !data.draft && data.qaStatus === 'approved',
+  );
+
+  return translations.map((entry) => ({
+    params: {
+      locale: entry.data.locale.toLowerCase(),
+      slug: entry.data.slug,
+    },
+  }));
+}
+
+const locale = getLocale(Astro.params.locale ?? '');
+const slug = String(Astro.params.slug ?? '');
+
+if (!locale) {
+  return Astro.redirect('/404/');
+}
+
+const translations = await getCollection(
+  'translations',
+  ({ data }) => !data.draft && data.qaStatus === 'approved' && data.locale.toLowerCase() === locale.toLowerCase(),
+);
+const article = translations.find((entry) => entry.data.slug === slug);
+
+if (!article) {
+  return Astro.redirect('/404/');
+}
+
+const sourceArticles = await getCollection('articles', ({ data }) => !data.draft);
+const sourceArticle = sourceArticles.find((entry) => entry.id === article.data.sourceArticleId);
+
+if (!sourceArticle) {
+  return Astro.redirect('/404/');
+}
+
+const { Content } = await render(article);
+const category = categoryMeta[article.data.category];
+const canonical = `${site.url}/${locale.toLowerCase()}/blog/${article.data.slug}/`;
+const authorUrl = `${site.url}/author/vikara/`;
+
+const localeAlternates = await getCollection(
+  'translations',
+  ({ data }) => !data.draft && data.qaStatus === 'approved' && data.sourceArticleId === article.data.sourceArticleId,
+);
+const alternates = [
+  { lang: 'en', href: `${site.url}/blog/${sourceArticle.id}/` },
+  ...localeAlternates.map((entry) => ({
+    lang: entry.data.locale,
+    href: `${site.url}/${entry.data.locale.toLowerCase()}/blog/${entry.data.slug}/`,
+  })),
+];
+
+const relatedArticles = translations
+  .filter((entry) => entry.id !== article.id && entry.data.category === article.data.category)
+  .slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.data.title,
+  description: article.data.description,
+  datePublished: article.data.publishDate,
+  dateModified: article.data.updatedDate ?? article.data.publishDate,
+  inLanguage: localeDetails[locale].htmlLang,
+  author: {
+    '@type': 'Person',
+    name: article.data.author || 'Vikara',
+    url: authorUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: site.name,
+    url: site.url,
+  },
+  mainEntityOfPage: canonical,
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/${locale.toLowerCase()}/` },
+    { '@type': 'ListItem', position: 2, name: category.label, item: `${site.url}/${locale.toLowerCase()}/${article.data.category}/` },
+    { '@type': 'ListItem', position: 3, name: article.data.title, item: canonical },
+  ],
+};
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description}
+  canonical={canonical}
+  alternates={alternates}
+  lang={localeDetails[locale].htmlLang}
+  publishedDate={article.data.publishDate}
+  modifiedDate={article.data.updatedDate ?? article.data.publishDate}
+>
+  <article class="container article-layout">
+    <header class="article-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li class="breadcrumb-item"><a href={`/${locale.toLowerCase()}/`}>Home</a></li>
+          <li class="breadcrumb-item"><a href={`/${locale.toLowerCase()}/${article.data.category}/`}>{category.label}</a></li>
+          <li class="breadcrumb-item" aria-current="page">{article.data.title}</li>
+        </ol>
+      </nav>
+      <h1>{article.data.title}</h1>
+      <p class="lede">{article.data.description}</p>
+      <div class="meta">
+        <time datetime={new Date(article.data.publishDate).toISOString()}>
+          {formatDate(article.data.publishDate, localeDetails[locale].htmlLang)}
+        </time>
+        <span>By <a rel="author" href="/author/vikara/"> {article.data.author || 'Vikara'} </a></span>
+      </div>
+    </header>
+
+    {article.data.featuredImage ? (
+      <img
+        class="article-image"
+        src={article.data.featuredImage}
+        alt={article.data.featuredImageAlt || article.data.title}
+        loading="eager"
+        decoding="async"
+      />
+    ) : null}
+
+    <div class="article-body">
+      <Content />
+    </div>
+
+    {article.data.sources?.length ? (
+      <aside class="content-callout">
+        <h3>Sources</h3>
+        <ul>
+          {article.data.sources.map((source: string) => (
+            <li><a href={source} rel="noopener noreferrer">{source}</a></li>
+          ))}
+        </ul>
+      </aside>
+    ) : null}
+
+    {article.data.affiliateDisclosure ? <AffiliateDisclosure /> : null}
+
+    {relatedArticles.length > 0 ? (
+      <aside class="content-callout">
+        <h3>Related reading</h3>
+        <ul>
+          {relatedArticles.map((related) => (
+            <li><a href={`/${locale.toLowerCase()}/blog/${related.data.slug}/`}>{related.data.title}</a></li>
+          ))}
+        </ul>
+      </aside>
+    ) : null}
+  </article>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+</BaseLayout>
