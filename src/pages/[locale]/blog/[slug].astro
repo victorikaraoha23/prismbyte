@@ -7,12 +7,13 @@ import { formatDate } from '../../../lib/content';
 import { getLocale, localeDetails, locales } from '../../../i18n/locales';
 
 export async function getStaticPaths() {
-  const translations = await getCollection(
-    'translations',
-    ({ data }) => !data.draft && data.qaStatus === 'approved',
-  );
+  const [translations, sourceArticles] = await Promise.all([
+    getCollection('translations', ({ data }) => !data.draft && data.qaStatus === 'approved'),
+    getCollection('articles', ({ data }) => !data.draft),
+  ]);
+  const publishedSourceIds = new Set(sourceArticles.map((article) => article.id));
 
-  return translations.map((entry) => ({
+  return translations.filter((entry) => publishedSourceIds.has(entry.data.sourceArticleId)).map((entry) => ({
     params: {
       locale: entry.data.locale.toLowerCase(),
       slug: entry.data.slug,
