@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const canonical = `${site.url}/editorial-policy/`;
+---
+
+<BaseLayout
+  title="Editorial Standards and Research Policy"
+  description="How Prismbyte selects topics, researches claims, creates original practical guidance, uses AI tools, handles corrections, and discloses affiliate relationships."
+  canonical={canonical}
+>
+  <div class="container">
+    <header class="page-header">
+      <p class="eyebrow">Editorial standards</p>
+      <h1>How Prismbyte researches and publishes</h1>
+      <p class="lede">Our standards for useful, original, evidence-aware guidance on AI and automation operations.</p>
+    </header>
+
+    <article class="static-page">
+      <h2>Our focus</h2>
+      <p>
+        Prismbyte covers practical AI and automation operations for solo operators, small teams, and small businesses. We focus on workflow design, integrations, reliability, troubleshooting, AI adoption, SaaS costs, data privacy, and the operational work required to keep systems dependable.
+      </p>
+      <p>
+        We do not publish consumer-device fixes or generic software roundups simply to target search terms. A topic must solve a recognisable reader problem and support a useful, specific answer.
+      </p>
+
+      <h2>Topic selection</h2>
+      <p>
+        Topics are selected for reader need, practical importance, evidence availability, and a distinct angle relative to existing Prismbyte coverage. We avoid publishing near-duplicates or expanding a topic merely to increase article volume.
+      </p>
+
+      <h2>Research and source standards</h2>
+      <ul>
+        <li>We prioritise official documentation, product changelogs, technical references, and standards for material product and implementation facts.</li>
+        <li>We use independent practitioner analysis, issue discussions, and relevant community experiences to understand how systems behave in practice.</li>
+        <li>We distinguish vendor statements from independent analysis and user reports. A single anecdote is not presented as broad consensus.</li>
+        <li>Material claims must be traceable to captured source evidence. Search-result titles alone are not treated as proof.</li>
+        <li>For technical topics, the research process requires multiple unique sources across independent domains, including official documentation and practitioner evidence.</li>
+        <li>When evidence is incomplete or sources disagree, we explain the limitation rather than inventing certainty.</li>
+      </ul>
+
+      <h2>Original practical value</h2>
+      <p>
+        An article should do more than summarise search results. Depending on the subject, it should provide a concrete implementation sequence, configuration example, diagnostic decision tree, failure-mode matrix, verification plan, comparison framework, cost model, or practical worksheet. We explain trade-offs and how readers can check whether a recommendation worked.
+      </p>
+      <p>
+        Examples that have not been performed in a real environment are labelled as illustrative. We do not invent product tests, customer outcomes, quotations, statistics, or personal experience.
+      </p>
+
+      <h2>AI assistance and editorial accountability</h2>
+      <p>
+        AI-assisted tools may support research, drafting, editing, and translation. Their output is not treated as a source, independent verification, or evidence of hands-on testing. Prismbyte's editor remains accountable for topic selection, source standards, editorial quality, and publication decisions. Articles must pass source, originality, editorial, and technical validation before publication.
+      </p>
+
+      <h2>Translations</h2>
+      <p>
+        Translated articles are checked against the English source for completeness, meaning, terminology, and target-language fluency. Structural checks protect headings, code, links, and other technical elements. A locale is not marked as published until its live page and sitemap entry have been verified.
+      </p>
+
+      <h2>Affiliate links and commercial relationships</h2>
+      <p>
+        Article-body affiliate links are added only from approved affiliate records and are disclosed where required. Affiliate relationships do not guarantee coverage, a positive recommendation, or a particular ranking. Editorial conclusions should reflect reader fit and evidence, not commission rates.
+      </p>
+      <p>
+        Source references are listed separately from editorial recommendations. We do not add ordinary promotional or source links throughout article body text.
+      </p>
+
+      <h2>Corrections and updates</h2>
+      <p>
+        We correct material errors when they are identified and update articles when a product, workflow, or recommendation materially changes. To report a problem, contact <a href={`mailto:${site.email}`}>{site.email}</a> with the article URL, the specific claim, and supporting evidence.
+      </p>
+      <p>
+        For general questions or feedback, use the <a href="/contact/">Contact page</a>. For information about Prismbyte's purpose and editor, see <a href="/about/">About Prismbyte</a> and the <a href="/author/vikara/">Vikara author profile</a>.
+      </p>
+    </article>
+  </div>
+</BaseLayout>
