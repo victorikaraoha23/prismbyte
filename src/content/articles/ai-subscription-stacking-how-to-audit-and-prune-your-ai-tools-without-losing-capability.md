@@ -52,9 +52,9 @@ This means the decision belongs to your calendar, not to a product ranking. A to
 
 ---
 
-## Use the 80% overlap rule
+## Use a capability-overlap test
 
-Many AI subscriptions answer the same kinds of prompts. SubBuddy’s reviewer offers a practical rule: if two tools answer the same 80% of your prompts, only one gets to renew automatically. The rest is just another subscription bundle you stop questioning.
+Many AI subscriptions answer the same kinds of prompts. Instead of relying on an arbitrary percentage, compare the actual tasks you completed with each tool over the last month. If two tools repeatedly serve the same use case and one is not materially better, keep the one that fits your workflow and pause the other. The decision is about capability overlap, not a universal threshold.
 
 For example, if you use ChatGPT Plus for drafting emails and Claude Pro for the same drafting emails, you are likely paying twice for the same core capability. Keep the one that fits your workflow better and cancel the other, at least for now.
 
