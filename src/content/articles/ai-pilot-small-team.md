@@ -22,7 +22,7 @@ Start with a recurring business problem: repetitive administration, inconsistent
 
 There is a difference between trying a tool casually and running a useful pilot. Casual testing means typing a few prompts and seeing what happens. A pilot means choosing one defined task, measuring the current process, running the tool on real examples, and deciding based on evidence whether to adopt, adjust, or stop.
 
-If you have not yet identified the real bottleneck, start there: see our framework for [choosing AI and SaaS tools without wasting time or budget](/blog/ai-saas-practical-shortlist/).
+If you have not yet identified the real bottleneck, start there: see our framework for choosing AI and SaaS tools without wasting time or budget.
 
 ## Choose one suitable task
 
@@ -32,7 +32,7 @@ A task is suitable when it repeats often enough that time savings matter, the cu
 
 Avoid testing several unrelated tasks at once; doing so makes it impossible to tell which results come from the tool.
 
-For what is worth automating in the first place, see our [automation checklist for lean teams](/blog/automation-checklist-for-lean-team/).
+For what is worth automating in the first place, see our automation checklist for lean teams.
 
 ## Record the baseline
 
@@ -197,4 +197,4 @@ Use this checklist:
 
 A pilot turns adoption from an assumption into evidence. Pick one task, record the baseline, run the pilot, and let the results guide your decision.
 
-For broader AI and SaaS decision guidance, see the [AI & SaaS category](/ai-saas/).
+For broader AI and SaaS decision guidance, see the AI & SaaS category.

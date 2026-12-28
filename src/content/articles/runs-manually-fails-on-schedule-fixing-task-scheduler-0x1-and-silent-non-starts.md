@@ -26,7 +26,7 @@ You run the batch file or PowerShell script by hand, it finishes cleanly, the ba
 
 That mismatch is the clue, not a contradiction. A manual run proves the script works in *your* session, from *your* current folder, with *your* drives mapped, under *your* account. A scheduled run can differ on all four.
 
-Arakev.com makes that point directly: a script working in your own terminal proves only that it works under your account and session, so for unattended runs you should verify the logon setting and use UNC paths for network resources. [Arakev.com](https://araqev.com/scheduled-task-last-run-result-0x1)
+Arakev.com makes that point directly: a script working in your own terminal proves only that it works under your account and session, so for unattended runs you should verify the logon setting and use UNC paths for network resources. Arakev.com
 
 Prismbyte's synthesis of the sources below is simple: most silent non-starts and most `0x1` results are not script bugs. They are context mismatches between the manual run and the scheduled run.
 
@@ -49,9 +49,9 @@ On the General tab, compare these two options:
 - **Run only when user is logged on**
 - **Run whether user is logged on or not**
 
-If the first is selected, the task needs that interactive session to exist. didit.run notes that tasks registered without `/ru` in schtasks or without `-Principal` in PowerShell default to run only when the user is logged on, and on a server with no interactive session the task never starts. [didit.run](https://didit.run/guides/windows-task-scheduler-monitoring)
+If the first is selected, the task needs that interactive session to exist. didit.run notes that tasks registered without `/ru` in schtasks or without `-Principal` in PowerShell default to run only when the user is logged on, and on a server with no interactive session the task never starts. didit.run
 
-Arakev.com gives the same check for unattended runs: verify the task is set to run whether the user is logged on or not. [Arakev.com](https://araqev.com/scheduled-task-last-run-result-0x1)
+Arakev.com gives the same check for unattended runs: verify the task is set to run whether the user is logged on or not. Arakev.com
 
 That does not mean you should always switch it. If this is your own desktop, you are reliably logged on at the scheduled time, and the script genuinely needs your interactive session, leaving it as logged-on only may be the simpler, correct choice. If the machine may be locked, logged off, or rebooted into no session — typical for servers and overnight backups — unattended execution requires the second option, and Windows will ask you to supply a credential for the task account.
 
@@ -59,7 +59,7 @@ That does not mean you should always switch it. If this is your own desktop, you
 
 Treat `0x1` as a symptom, not a diagnosis. In practical terms it usually means the script or program returned 1 in that context. It does not, by itself, tell you whether the cause was a missing folder, a missing drive, or a permission denied.
 
-CodingNow puts the working-directory version plainly: if the path is right but the script still returns 1, check whether the Start in box is empty, because a scheduled run does not start in the folder you expect. [CodingNow](https://www.coding-now.com/en/guides/task-scheduler-result-codes)
+CodingNow puts the working-directory version plainly: if the path is right but the script still returns 1, check whether the Start in box is empty, because a scheduled run does not start in the folder you expect. CodingNow
 
 That is why comparing contexts helps more than re-running the script by hand again.
 
@@ -67,7 +67,7 @@ That is why comparing contexts helps more than re-running the script by hand aga
 
 In the task Action, open Edit and look at **Start in (optional)**.
 
-GeeksDigit notes that configuring the Start in folder, for example `C:\Scripts`, without the script name fixes many `0x1` errors. [GeeksDigit](https://www.geeksdigit.com/task-scheduler-0x1-error-on-windows-10-11) CodingNow likewise points to an empty Start in box as a common reason a scheduled run fails even when the program path is correct. [CodingNow](https://www.coding-now.com/en/guides/task-scheduler-result-codes)
+GeeksDigit notes that configuring the Start in folder, for example `C:\Scripts`, without the script name fixes many `0x1` errors. GeeksDigit CodingNow likewise points to an empty Start in box as a common reason a scheduled run fails even when the program path is correct. CodingNow
 
 Two details matter:
 
@@ -80,13 +80,13 @@ If your script already uses absolute paths everywhere, Start in matters less. Se
 
 A mapped letter such as `Z:` belongs to a particular user's logon session. In a different account or a non-interactive session, that mapping may not exist.
 
-Arakev.com recommends UNC paths for unattended runs. [Arakev.com](https://araqev.com/scheduled-task-last-run-result-0x1) In practice, that means preferring an illustrative form like `\\server\share\folder` over `Z:\folder` inside the script and in any parameters you pass to it.
+Arakev.com recommends UNC paths for unattended runs. Arakev.com In practice, that means preferring an illustrative form like `\\server\share\folder` over `Z:\folder` inside the script and in any parameters you pass to it.
 
 This is also a permissions question, not just a naming question. The account the task runs as needs access to that share. A script that can reach a share from your desktop session may still be denied when it runs as a different account.
 
 ## Highest privileges: useful sometimes, not a fix-all
 
-You will see advice to simply tick **Run with highest privileges**. GeeksDigit frames it more conditionally: enabling it can help if elevation is needed. [GeeksDigit](https://www.geeksdigit.com/task-scheduler-0x1-error-on-windows-10-11)
+You will see advice to simply tick **Run with highest privileges**. GeeksDigit frames it more conditionally: enabling it can help if elevation is needed. GeeksDigit
 
 Prismbyte's analysis is that the conditional matters. If the script genuinely needs elevation — for example, writing to a protected system location — then the setting may be required. If it does not, turning it on by default can mask the real problem, such as the task account lacking permission to its own output folder, and it gives a routine cleanup or sync task broader rights than it needs.
 

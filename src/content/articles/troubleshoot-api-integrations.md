@@ -25,7 +25,7 @@ API integrations fail at predictable points: bad credentials, missing permission
 
 This guide walks through how to troubleshoot API integrations step by step: map the flow, reproduce the problem, check credentials and permissions, inspect request and response details, troubleshoot webhooks and payloads, investigate rate limits and retries, use logs to isolate failures, verify the fix, and prevent recurrence.
 
-It complements our [debugging guide for software issues](/blog/debugging-software-issues-fast/), which covers general troubleshooting methodology, and our [workflow automation guide](/blog/workflow-automation-end-to-end/), which covers building integrations from scratch. This article focuses on what to do when an integration already exists and is failing.
+It complements our debugging guide for software issues, which covers general troubleshooting methodology, and our workflow automation guide, which covers building integrations from scratch. This article focuses on what to do when an integration already exists and is failing.
 
 ## Understand the integration flow
 
@@ -202,4 +202,4 @@ Use this checklist to troubleshoot an API integration:
 - Verify the fix with the original scenario.
 - Monitor for recurrence and document the change.
 
-API integrations fail at predictable points. A systematic approach — map, reproduce, inspect, verify — turns a failing integration into a reliable one. For general debugging methodology, see our [debugging guide for software issues](/blog/debugging-software-issues-fast/). For building integrations from scratch, see our [workflow automation guide](/blog/workflow-automation-end-to-end/). For more troubleshooting guidance, see our [Troubleshooting category](/troubleshooting/).
+API integrations fail at predictable points. A systematic approach — map, reproduce, inspect, verify — turns a failing integration into a reliable one. For general debugging methodology, see our debugging guide for software issues. For building integrations from scratch, see our workflow automation guide. For more troubleshooting guidance, see our Troubleshooting category.

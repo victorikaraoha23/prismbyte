@@ -54,7 +54,7 @@ Write these down before selecting any tool. A workflow that cannot answer these 
 
 Not every step should be automated. Suitable automation tasks are repetitive, predictable, structured, and verifiable. Tasks that depend on judgment, involve sensitive customer communication, relate to money or legal commitments, or happen infrequently are better kept under human control.
 
-For what is worth automating in the first place, see our [automation checklist for lean teams](/blog/automation-checklist-for-lean-team/), which covers candidate selection in detail.
+For what is worth automating in the first place, see our automation checklist for lean teams, which covers candidate selection in detail.
 
 Keep human review for any step where a mistake could cause financial loss, customer harm, or reputational damage. Automation should reduce friction, not remove accountability.
 
@@ -67,7 +67,7 @@ Implementation depends on the tools you already use and the integrations availab
 - Can your team maintain it without specialized engineering time?
 - Does the cost fit the value created?
 
-Avoid adding tools just because they are available. One well-integrated tool is better than several loosely connected ones. If the automation involves an AI tool, test it before wider adoption — see our guide on [choosing AI and SaaS tools without wasting time or budget](/blog/ai-saas-practical-shortlist/).
+Avoid adding tools just because they are available. One well-integrated tool is better than several loosely connected ones. If the automation involves an AI tool, test it before wider adoption — see our guide on choosing AI and SaaS tools without wasting time or budget.
 
 ## Build the workflow in manageable stages
 
@@ -209,4 +209,4 @@ Use this checklist to implement a workflow automation:
 - Launch gradually with monitoring.
 - Assign an owner and review monthly.
 
-Automation turns a manual process into a reliable system when it is mapped, tested, and maintained—not just switched on. For broader AI and SaaS decision guidance, see our [AI & SaaS category](/ai-saas/). For more automation guidance, see our [Automation category](/automation/).
+Automation turns a manual process into a reliable system when it is mapped, tested, and maintained—not just switched on. For broader AI and SaaS decision guidance, see our AI & SaaS category. For more automation guidance, see our Automation category.

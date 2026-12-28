@@ -30,7 +30,7 @@ You built a workflow weeks or months ago. It moved leads, synced contacts, sent 
 | **Is the workflow turned off or paused?** | Zapier and Make automatically deactivate a Zap/scenario after repeated errors (Zapier uses a ~95 % error threshold over 7 days; Make deactivates instant‑trigger scenarios on the first error). | A simple “off” state can masquerade as a silent failure. |
 | **Check for a “paused” toggle** | Some platforms expose a pause button in the UI. | Accidental pausing is common when users edit steps. |
 
-> **Opinion (DEV Community/banxal)** – *Native alerts only catch errors that produce a run. A trigger that stops firing produces no run, no error, and no alert.* – Manveer Banxal, reviewer analysis【source_url="https://dev.to/manveer-banxal/automation-failing-silently-in-zapier-n8n-or-make-4c1o"】
+> **Opinion (DEV Community/banxal)** – *Native alerts only catch errors that produce a run. A trigger that stops firing produces no run, no error, and no alert.* – Manveer Banxal, reviewer analysis【source_url="
 
 ## 2. Verify app connections and OAuth tokens
 
@@ -40,7 +40,7 @@ You built a workflow weeks or months ago. It moved leads, synced contacts, sent 
 | **Look for permission changes** | Did the connected account owner leave the company? Did the third‑party app change its API scopes? | Permissions can be revoked as a side effect of unrelated account‑setting changes. |
 | **Confirm the connection is not in a “sandbox” or “testing” state** (n8n) | n8n workflows in Testing status have short‑lived tokens. | If your n8n instance is in Testing, the trigger may die after a week without any error message. |
 
-> **Practitioner story (Web Blend)** – *Zapier stopped working usually means a Zap that ran for months has gone quiet: no new runs, no error email, and a test that still passes. The trigger stopped sending, a connection expired, or Zapier turned the Zap off.* – Web Blend, automation consultancy【source_url="https://webblend.au/zapier-stopped-working"】
+> **Practitioner story (Web Blend)** – *Zapier stopped working usually means a Zap that ran for months has gone quiet: no new runs, no error email, and a test that still passes. The trigger stopped sending, a connection expired, or Zapier turned the Zap off.* – Web Blend, automation consultancy【source_url="
 
 ## 3. Distinguish polling vs. instant/webhook triggers
 
@@ -59,7 +59,7 @@ You built a workflow weeks or months ago. It moved leads, synced contacts, sent 
 | **Check deduplication logic** | Some platforms suppress duplicate events. | If the source sends the same identifier twice, the second may be dropped without an error. |
 | **Map fields to real recent data** | Use a freshly created record in the source app, not the platform’s cached sample. | Tests often use stale sample data; live runs need new events. |
 
-> **Opinion (NewMotion IT)** – *Connected accounts can lose access without any obvious warning. OAuth tokens expire. Permissions get revoked, sometimes as a side effect of an unrelated change to the connected app's account settings.* – NewMotion IT, reviewer analysis【source_url="https://www.newmotionit.com/blog/shopify/zapier-zap-not-triggering"】
+> **Opinion (NewMotion IT)** – *Connected accounts can lose access without any obvious warning. OAuth tokens expire. Permissions get revoked, sometimes as a side effect of an unrelated change to the connected app's account settings.* – NewMotion IT, reviewer analysis【source_url="
 
 ## 5. Turn on error notifications and verify delivery
 
@@ -69,7 +69,7 @@ You built a workflow weeks or months ago. It moved leads, synced contacts, sent 
 | **Check the inbox** (including spam). | Notification emails often land in spam or go unmonitored. |
 | **Route alerts to a dedicated channel** (e.g., Slack, Teams) for critical workflows. | Many platforms support webhook‑based notifications. |
 
-> **Vendor guidance (Zapier Help)** – *Zaps stop running when it is turned off, or when Zapier cannot set up or keep its trigger. Causes include the app connection needing reconnecting, access revoked, or the trigger not firing for a long time so Zapier removed it.* – Zapier official article【source_url="https://help.zapier.com/hc/en-us/articles/50439733630477-Next-Gen-Zap-is-not-running"】
+> **Vendor guidance (Zapier Help)** – *Zaps stop running when it is turned off, or when Zapier cannot set up or keep its trigger. Causes include the app connection needing reconnecting, access revoked, or the trigger not firing for a long time so Zapier removed it.* – Zapier official article【source_url="
 
 ## 6. Add monitoring that catches “silent” failures
 
@@ -79,18 +79,18 @@ You built a workflow weeks or months ago. It moved leads, synced contacts, sent 
 | **Three‑layer monitoring (NotiLens framework)** | 1️⃣ *Did it run?* – check execution logs. 2️⃣ *Did it complete?* – verify run status. 3️⃣ *Did it produce the right output?* – compare output fields against expected values. |
 | **Silence detection** | Some monitoring products (e.g., NotiLens) flag when a workflow that *should* have run hasn’t produced any activity for X hours/days. |
 
-> **Vendor claim (NotiLens)** – *A Zapier zap that stopped running three days ago. An n8n workflow that's erroring on every execution. A Make scenario that was supposed to send 500 emails — and sent zero. All of this is invisible until someone notices the downstream effect.* – NotiLens, official blog【source_url="https://www.notilens.com/blog/automation-monitoring-n8n-make-zapier-workflow-failures"】
+> **Vendor claim (NotiLens)** – *A Zapier zap that stopped running three days ago. An n8n workflow that's erroring on every execution. A Make scenario that was supposed to send 500 emails — and sent zero. All of this is invisible until someone notices the downstream effect.* – NotiLens, official blog【source_url="
 
 ## 7. Assign ownership and run a monthly health check
 
 - **Name an owner** for each critical automation (e.g., “Ops Alice” or “Marketing Ben”).
 - **Monthly checklist** (5 minutes):
-  1. Review run history for the past 30 days.
-  2. Verify all app connections are still active; reconnect if needed.
-  3. Confirm trigger type and polling interval.
-  4. Test the trigger with fresh data.
-  5. Ensure error notifications reach a monitored inbox.
-  6. Update any field mappings or filters that may have changed upstream.
+ 1. Review run history for the past 30 days.
+ 2. Verify all app connections are still active; reconnect if needed.
+ 3. Confirm trigger type and polling interval.
+ 4. Test the trigger with fresh data.
+ 5. Ensure error notifications reach a monitored inbox.
+ 6. Update any field mappings or filters that may have changed upstream.
 
 ## 8. Platform‑specific quick‑re‑auth steps
 

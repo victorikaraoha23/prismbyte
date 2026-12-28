@@ -50,7 +50,7 @@ If you cannot reproduce it with a fixed input, you may be chasing a timing issue
 
 Start with the platform's own record of the run. In a community discussion from AI SaaS Software Explained, the suggested sequence is to identify where the flow is failing first, look at the flow's run history or logs, and pay attention to error messages or codes that indicate what went wrong.
 
-That is a good starting point, but Prismbyte's synthesis of the sources reviewed is that built-in history alone is often not enough. Some guidance leans on platform troubleshooting tools; other guidance, such as [The SaaS Operator](https://thesaasoperator.com/blog/ai-workflow-automation-tools-for-saas-teams-2026), emphasises your own logging for every key action. The disagreement is really about depth: built-in history tells you a step failed, custom logging tells you *what it received and produced* when it failed.
+That is a good starting point, but Prismbyte's synthesis of the sources reviewed is that built-in history alone is often not enough. Some guidance leans on platform troubleshooting tools; other guidance, such as The SaaS Operator, emphasises your own logging for every key action. The disagreement is really about depth: built-in history tells you a step failed, custom logging tells you *what it received and produced* when it failed.
 
 For a single failing run, work through the steps in order and mark each one:
 
@@ -117,7 +117,7 @@ Versioning matters here for a specific reason: when a platform UI or API changes
 
 Partial updates are where silent corruption happens. One system is updated, the next is not — or the write succeeds but the acknowledgement is lost mid-transaction, so you cannot tell whether it landed.
 
-Domain Methods frames the questions to ask of any sync: "What happens when a sync fails? ... Are there known null spikes, schema changes, or latency problems? ... Does anyone reconcile the destination against the source?"
+Domain Methods frames the questions to ask of any sync: "What happens when a sync fails?... Are there known null spikes, schema changes, or latency problems?... Does anyone reconcile the destination against the source?"
 
 For a partial failure, do not simply re-run the whole workflow. That is how duplicates are created.
 
