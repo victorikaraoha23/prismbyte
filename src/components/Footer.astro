@@ -74,6 +74,7 @@ const localizedLegalLinks = legalLinks.map((item) => ({
         {localizedLegalLinks.map((item) => (
           <li><a href={item.href}>{item.label}</a></li>
         ))}
+        <li><a href="/editorial-policy/">{copy.editorial}</a></li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       </ul>
     </div>
