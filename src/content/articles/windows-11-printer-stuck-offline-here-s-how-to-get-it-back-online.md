@@ -8,7 +8,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-windows-11-printer-stuck-offline-here-s-how-to-get-it-back-onlin-2026-12-16T23-08-20-876Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: Windows 11 Printer Stuck Offline? Here’s How to Get It Back Online."
 imageSource: "AI-generated with Cloudflare Workers AI FLUX.1 Schnell; passed structured visual inspection with Cloudflare Clef; stored on the production main branch."
-draft: false
+draft: true
 sources:
   - https://www.zamzamprint.com/blog/printer-offline-fix-solutions-guide
   - https://bytetrendz.com/blog/fix-windows-11-printer-offline-error-2026

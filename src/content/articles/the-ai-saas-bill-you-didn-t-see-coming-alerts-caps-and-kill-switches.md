@@ -14,7 +14,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-the-ai-saas-bill-you-didn-t-see-coming-alerts-caps-and-kill-swit-2026-12-08T23-03-22-584Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: The AI SaaS bill you didn't see coming: alerts, caps, and kill switches."
 imageSource: "AI-generated with Cloudflare Workers AI FLUX.1 Schnell; passed structured visual inspection with Cloudflare Clef; stored on the production main branch."
-draft: false
+draft: true
 sources:
   - https://www.nexgismo.com/blog/ai-agent-budget-guards
   - https://www.aipolicydesk.com/blog/ai-spend-governance-token-budget-controls-2026

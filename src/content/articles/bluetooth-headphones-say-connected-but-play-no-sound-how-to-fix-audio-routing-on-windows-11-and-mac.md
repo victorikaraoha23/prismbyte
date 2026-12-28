@@ -8,7 +8,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-bluetooth-headphones-say-connected-but-play-no-sound-how-to-fix--2026-12-04T23-25-27-501Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: Bluetooth Headphones Say “Connected” but Play No Sound? How to Fix Audio Routing on Windows 11 and Mac."
 imageSource: "AI-generated with Cloudflare Workers AI FLUX.1 Schnell; passed structured visual inspection with Cloudflare Clef; stored on the production main branch."
-draft: false
+draft: true
 sources:
   - https://www.reddit.com/r/Windows11/comments/rrusop/bluetooth_earphones_connected_but_no_sound
   - https://www.reddit.com/r/Windows10/comments/jm0ho2/bluetooth_headset_handsfree_ag_audio_no_stereo

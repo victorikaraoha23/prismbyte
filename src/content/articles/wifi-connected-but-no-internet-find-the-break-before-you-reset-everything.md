@@ -8,7 +8,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-wifi-connected-but-no-internet-find-the-break-before-you-reset-e-2026-11-28T23-03-56-563Z.png"
 featuredImageAlt: "Editorial image illustrating the article topic: WiFi Connected but No Internet: Find the Break Before You Reset Everything."
 imageSource: "AI-generated with Cloudflare Workers AI — FLUX.1 Schnell; stored on the production main branch"
-draft: false
+draft: true
 sources:
   - https://www.avast.com/c-how-to-resolve-connected-but-no-internet-access-in-your-wifi
   - https://www.tp-link.com/us/blog/2608/wi-fi-connected-but-still-no-internet-complete-fix-guide

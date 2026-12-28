@@ -8,7 +8,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-pi-hole-or-adguard-home-in-docker-dns-works-but-ads-still-show-a-2026-12-08T08-05-27-563Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: Pi-hole or AdGuard Home in Docker: DNS Works but Ads Still Show — A Systematic Isolation Checklist."
 imageSource: "AI-generated with Cloudflare Workers AI FLUX.1 Schnell; passed structured visual inspection with Cloudflare Clef; stored on the production main branch."
-draft: false
+draft: true
 sources:
   - "https://discourse.pi-hole.net/t/pi-hole-not-blocking-ads/65015"
   - "https://github.com/pi-hole/docker-pi-hole/issues/606"

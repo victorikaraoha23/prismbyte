@@ -8,7 +8,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-how-to-stop-ai-saas-tools-from-training-on-your-data-a-practical-2026-12-05T23-03-44-258Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: How to Stop AI SaaS Tools from Training on Your Data: A Practical Opt-Out Guide."
 imageSource: "AI-generated with Cloudflare Workers AI FLUX.1 Schnell; passed structured visual inspection with Cloudflare Clef; stored on the production main branch."
-draft: false
+draft: true
 sources:
   - "https://redact.dev/blog/opt-out-github-ai-training"
   - "https://nhimg.org/ai-training-data-opt-out-settings-guide"

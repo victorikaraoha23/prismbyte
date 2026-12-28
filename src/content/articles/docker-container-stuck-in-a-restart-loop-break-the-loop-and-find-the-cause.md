@@ -13,7 +13,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-docker-container-stuck-in-a-restart-loop-break-the-loop-and-find-2026-12-10T23-49-39-623Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: Docker Container Stuck in a Restart Loop? Break the Loop and Find the Cause."
 imageSource: "AI-generated with Cloudflare Workers AI FLUX.1 Schnell; passed structured visual inspection with Cloudflare Clef; stored on the production main branch."
-draft: false
+draft: true
 sources:
   - https://www.itops.sh/en/guides/docker-container-keeps-restarting
   - https://servercare360.com/knowledge-base/docker/docker-container-keeps-restarting

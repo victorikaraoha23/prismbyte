@@ -14,7 +14,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-windows-11-wifi-connected-but-no-internet-an-ordered-process-tha-2026-12-02T10-28-31-904Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: Windows 11 WiFi connected but no internet: an ordered process that tells you what actually works."
 imageSource: "AI-generated with Cloudflare Workers AI — FLUX.1 Schnell; inspected against the complete article visual brief with Moondream; stored on the production main branch"
-draft: false
+draft: true
 sources:
   - "https://cloudhousetechnologies.com/blog/windows-11-wifi-connected-no-internet-fix"
   - "https://www.reddit.com/r/pcmasterrace/comments/17mdlrj/wifi_no_internet_secured_since_upgrading_to"

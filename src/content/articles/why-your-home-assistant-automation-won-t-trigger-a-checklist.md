@@ -11,7 +11,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-why-your-home-assistant-automation-won-t-trigger-a-checklist-2026-12-24T23-08-41-802Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: Why Your Home Assistant Automation Won’t Trigger – A Checklist."
 imageSource: "AI-generated with Cloudflare Workers AI FLUX.1 Schnell; passed structured visual inspection with Cloudflare Clef; stored on the production main branch."
-draft: false
+draft: true
 sources:
   - "https://www.home-assistant.io/docs/automation/troubleshooting"
   - "https://www.home-assistant.io/docs/automation/how-automations-react-to-changes"

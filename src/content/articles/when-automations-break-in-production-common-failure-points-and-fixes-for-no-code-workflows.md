@@ -8,7 +8,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-when-automations-break-in-production-common-failure-points-and-f-2026-12-18T23-04-40-980Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: When Automations Break in Production: Common Failure Points and Fixes for No-Code Workflows."
 imageSource: "AI-generated with Cloudflare Workers AI FLUX.1 Schnell; passed structured visual inspection with Cloudflare Clef; stored on the production main branch."
-draft: false
+draft: true
 sources:
   - "https://semnexus.com/no-code-ai-automation-limits-where-zapier-make-break-down-production"
   - "https://ivconsulting.in/blogs/zapier-vs-make-vs-n8n-when-workflows-fail"

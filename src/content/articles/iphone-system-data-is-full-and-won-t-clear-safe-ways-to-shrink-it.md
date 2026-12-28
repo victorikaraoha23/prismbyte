@@ -8,7 +8,7 @@ author: "Vikara"
 featuredImage: "https://raw.githubusercontent.com/victorikaraoha23/prismbyte/main/public/images/generated/prismbyte-iphone-system-data-is-full-and-won-t-clear-safe-ways-to-shrink-i-2026-12-22T23-09-02-117Z.jpg"
 featuredImageAlt: "Editorial illustration for the article: iPhone System Data Is Full and Won’t Clear? Safe Ways to Shrink It."
 imageSource: "AI-generated with Cloudflare Workers AI FLUX.1 Schnell; passed structured visual inspection with Cloudflare Clef; stored on the production main branch."
-draft: false
+draft: true
 sources:
   - "https://gigagone.com/iphone-system-data-storage"
   - "https://cleanor.app/blog/why-system-data-is-so-high-on-iphone"

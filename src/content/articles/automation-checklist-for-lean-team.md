@@ -7,7 +7,7 @@ category: "automation"
 tags: ["Automation", "Operations", "Workflow design"]
 author: "Vikara"
 featuredImage: ""
-draft: false
+draft: true
 sources:
   - "https://www.notion.so/blog/process-automation"
   - "https://zapier.com/blog/best-automation-tools/"
