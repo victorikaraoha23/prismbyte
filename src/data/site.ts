@@ -33,7 +33,7 @@ export const categoryMeta = {
   troubleshooting: {
     label: 'Troubleshooting',
     description:
-      'Technical fixes, debugging steps, and implementation guidance for software issues that stall work.',
+      'Troubleshooting and reliability guidance for business automation platforms, integrations, and AI workflows.',
     href: '/troubleshooting/',
   },
 } as const;
