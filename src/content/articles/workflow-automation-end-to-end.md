@@ -7,7 +7,7 @@ category: "automation"
 tags: ["Automation", "Operations", "Workflow implementation"]
 author: "Vikara"
 featuredImage: ""
-draft: false
+draft: true
 sources:
   - "https://www.omg.org/bpmn/"
   - "https://docs.stripe.com/webhooks.md"

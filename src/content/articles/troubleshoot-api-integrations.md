@@ -7,7 +7,7 @@ category: "troubleshooting"
 tags: ["Troubleshooting", "Operations", "API Integration"]
 author: "Vikara"
 featuredImage: ""
-draft: false
+draft: true
 sources:
   - "https://docs.stripe.com/webhooks.md"
   - "https://docs.stripe.com/api/idempotent_requests.md"
